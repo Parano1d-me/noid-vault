@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "base-mark.svg",
-      "bytes": 255,
-      "sha256": "809c9d893f57b16ac35c70b37115b0248c7dfbd7a20c146aa2e1d2b6e6b31fa3"
+      "bytes": 256,
+      "sha256": "636bf9135265cbc8b35ed2aa0330ba3d65acb150f3414c92233e3d99b5b05940"
     },
     {
       "path": "dm-sans.woff2",
@@ -18,18 +18,18 @@
     },
     {
       "path": "ethereum-mark.svg",
-      "bytes": 293,
-      "sha256": "4b78098e0abb41e7af82eabe6ddf140570d1c0abc035705bb8c076402145e826"
+      "bytes": 294,
+      "sha256": "4de1dd84a56c9fe0428c9a32d9c6e04b172a93fcc5b5774a286500c823366100"
     },
     {
       "path": "font-license.txt",
-      "bytes": 4388,
-      "sha256": "7ec15e79c59bc14b86436a17e5eb7926b46cbcaeb08e1a7e6c110b415e6eb2a2"
+      "bytes": 4481,
+      "sha256": "be5f632588774077cbb19a8d3fd788fbc7861af041f4e7165eae5822b11392b3"
     },
     {
       "path": "index.html",
-      "bytes": 14226,
-      "sha256": "17a53bf517db28e67a91a6e4a7beda74a248bcf66dff90c36702074fd206fbe2"
+      "bytes": 14446,
+      "sha256": "4d5e06fcc5ca424d3f0530113965d3afd2bd76934f34b67ee115dcaecd426993"
     },
     {
       "path": "noid-logo.png",
@@ -43,18 +43,18 @@
     },
     {
       "path": "solana-mark.svg",
-      "bytes": 2519,
-      "sha256": "3d3401109aa061dec40a8659f1847817a8e647f98de1e65e76e86a95bbe1f08a"
+      "bytes": 2532,
+      "sha256": "1805113b617aab69cb7dcfab1c0001c85e7da28858c9be024e1ebc54b9b4209b"
     },
     {
       "path": "style.css",
-      "bytes": 26709,
-      "sha256": "147853ecc2861172e06d18d3a85cc470547c7677f855f53f31297e34377871e7"
+      "bytes": 27080,
+      "sha256": "0cf720556fe560efb16c033f6bd10dc5918419aed78c2622853f360c40244de1"
     },
     {
       "path": "usdc-mark.svg",
-      "bytes": 301,
-      "sha256": "cee5c8bbda5a4b514d4ce97a56c275e0aef415bd2fda45c1286274526229ddad"
+      "bytes": 302,
+      "sha256": "e42225895a1478c2b511d1a94273a15569902ca6ba0abf58435e5ea1ad87712e"
     },
     {
       "path": "vault-logo.png",
@@ -63,8 +63,8 @@
     },
     {
       "path": "wiki.html",
-      "bytes": 23352,
-      "sha256": "f3c1a87d1e51dc5c4646b0fc74ee73dad87c7b0592282f624a3e6cb49a9d3a8b"
+      "bytes": 23470,
+      "sha256": "6ebbbb36939144aba4dc5aaf98d30f17a87c4d52df5bc8e4d54b24f9eab83d64"
     }
   ]
 }
