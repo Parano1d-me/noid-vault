@@ -13,25 +13,19 @@ for (const name of files) {
   const source = name === 'noid-logo.png' ? path.join(here, '../multichain/phone/noid-logo.png') : path.join(here, name);
   const data = await fs.readFile(source);
   if (name.endsWith('.html')) {
-    let checked = data.toString();
-    // The only permitted input is the owner-approved, same-origin invite form.
-    if (['index.html', 'download.html'].includes(name)) {
-      const forms = checked.match(/<form\b[\s\S]*?<\/form>/g) || [];
-      if (forms.length !== 1 || !forms[0].startsWith('<form class="invite-form" action="/download" method="post" autocomplete="off">') ||
-          (forms[0].match(/<input\b/g) || []).length !== 1 ||
-          !forms[0].includes('<input id="invite-code" name="invite_code" type="text" required maxlength="64" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="invite-help">') ||
-          /formaction|formmethod|<textarea|<select|<iframe|<script|\son\w+\s*=/i.test(forms[0])) throw Error('Unexpected invitation form');
-      checked = checked.replace(forms[0], '');
-    }
-    if (/<script|<form|<input|<iframe|\son\w+\s*=|javascript:/i.test(checked)) throw Error('Unexpected active site content');
+    // The invite form was retired with the public download: no page takes any input.
+    if (/<script|<form|<input|<button|<textarea|<select|<iframe|\son\w+\s*=|javascript:/i.test(data.toString()))
+      throw Error('Unexpected active site content');
   }
   // Pictures and the stylesheet may not carry code either, and nothing may load from another host.
+  // The only outside addresses allowed are plain links (never loaded) to the public source repository.
   if (/\.(html|css|svg)$/.test(name) && /<script|\son\w+\s*=|javascript:|@import|https?:\/\//i.test(
-      data.toString().replace(/xmlns(:\w+)?="http:\/\/www\.w3\.org\/[^"]*"/g, '')))
+      data.toString().replace(/xmlns(:\w+)?="http:\/\/www\.w3\.org\/[^"]*"/g, '')
+        .replace(/<a href="https:\/\/github\.com\/Parano1d-me\/noid-vault(\/blob\/main\/SECURITY\.md)?">/g, '')))
     throw Error(`${name} must not run code or load anything from another host`);
   await fs.writeFile(path.join(out, name), data);
 }
 const manifest = [];
 for (const name of files.sort()) { const data = await fs.readFile(path.join(out, name)); manifest.push({ path: name, bytes: data.length, sha256: createHash('sha256').update(data).digest('hex') }); }
 await fs.writeFile(path.join(here, 'artifact-manifest.json'), JSON.stringify({ version: 1, files: manifest }, null, 2) + '\n');
-console.log(`Built website: ${files.length} files; invite form only, no scripts, outside hosts or wallet dependencies`);
+console.log(`Built website: ${files.length} files; no forms, no scripts, outside hosts or wallet dependencies`);

@@ -1,14 +1,15 @@
 # Information website deployment
 
 **Historical deployment instructions below are retired.** Production now runs
-on noid-production (62.171.179.130), not contabo2. The owner approved an
-invite-only download with individual reusable codes on 2026-11-17. Follow
-[the current download deployment runbook](../download-gate/README.md), including
-pausing/resuming the external witness. Do not use this old deployment script,
-old BasicAuth policy, old paths, or the historical activation gate below.
+on noid-production (62.171.179.130), not contabo2. The invite-code download
+(2026-11-17) is retired: the installer is a plain public download at
+`/download/NOID-Vault-<version>-Setup.exe`, served by nginx with rate limits (see
+[download-gate/README.md](../download-gate/README.md)). Releases follow the runbook in the
+private audit repository, including pausing/resuming the external witness. Do not use this old
+deployment script, old BasicAuth policy, old paths, or the historical activation gate below.
 
-The current site has 13 files, no scripts or wallet access, and one same-origin
-invite-code form. Its form never requests recovery material.
+The current site has 13 files, no scripts, no forms and no wallet access. `build.mjs` refuses any
+form or input, and any outside address except plain links to the public source repository.
 
 The replacement website contains only `index.html`, `wiki.html` (served at `/wiki`), `style.css`, and `noid-logo.png`.
 It does not display balances, collect deposits, unlock wallets, execute scripts, connect to RPCs, or

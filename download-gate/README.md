@@ -1,4 +1,11 @@
-# Invite-only Windows download
+# Invite-only Windows download (retired)
+
+> **Retired.** The owner asked to remove the whole invite-code system from the website. The installer
+> is now a plain public download at `/download/NOID-Vault-<version>-Setup.exe`, served as a static file
+> by nginx with per-IP and global rate limits. `noid-download.service` is stopped and disabled on
+> noid-production; its files, the hash-only invite registry and old releases stay on the server for
+> rollback only. The code below is kept for that rollback and is not deployed. The public release
+> script and runbook live in the private audit repository (`invite-download-20261117/public-download/`).
 
 Owner approved publishing NOID Vault 0.1.0 behind **individual reusable invite
 codes** on 2026-11-17. A code grants downloads until the operator revokes it.

@@ -36,7 +36,7 @@ Server services carry withdrawals on chain. They never hold vault money and neve
 | [Services](Services.md) | Each server service: purpose, config, routes, limits, state |
 | [Running your own services](Running-your-own-services.md) | Run your own submitter, relay or gateway and point a build at it |
 | [Operations](Operations.md) | Runbooks in this repository: pause file, alerts, stuck NOID proof buffer, deploys |
-| [Website and download](Website-and-download.md) | Static website, release witness, invite-only download |
+| [Website and download](Website-and-download.md) | Static website, release witness, public download |
 | [Testing](Testing.md) | Pure tests, fork tests, GUI tests |
 | [Security model](Security-model.md) | Threat model, trust boundaries, known limitations, reporting |
 | [Known issues](Known-issues.md) | Public known limitations and open issues |
@@ -58,7 +58,7 @@ Server services carry withdrawals on chain. They never hold vault money and neve
 | `native-gateway/` | Native NOID app gateway |
 | `multichain/phone/holder.py` | Holder service (10 NOID eligibility) |
 | `deposit-tracker/` | Read-only incoming deposit tracker |
-| `website-info/`, `landing/`, `download-gate/` | Static website, landing copy, invite-only download |
+| `website-info/`, `landing/`, `download-gate/` | Static website, landing copy, retired invite gate |
 | `server-migration/` | Server install records |
 | `tests/`, `.github/workflows/` | Tests and CI |
 

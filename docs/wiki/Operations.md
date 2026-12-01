@@ -156,7 +156,7 @@ A timer (`noid-solana-quote-cleanup`, every 10 minutes) removes unused quotes ol
 |---|---|---|
 | Base submitter bundle | `node submitter/bundle.mjs . <outDir>` | Builds the deploy folder |
 | Native gateway | `python3 deploy.py --expected-nginx-sha256 HASH` (as root) | Backs up nginx, unit and runtime; installs; checks loopback and public genesis; restores on failure. Refuses an existing gateway route; upgrades need a separately reviewed update |
-| Website + invite download | `python3 download-gate/deploy.py stage --commit <40-hex> --bundle-sha256 <64-hex>`, then `activate --expected-nginx-sha256 <hash>` | Stage checks the pinned installer and website hashes and starts the gate. Activate checks the reviewed nginx hash, backs up, switches the site, reloads; exceptions restore nginx and the prior site. The script refuses to run on any host other than the production server |
+| Website + invite download (retired) | `python3 download-gate/deploy.py stage --commit <40-hex> --bundle-sha256 <64-hex>`, then `activate --expected-nginx-sha256 <hash>` | Stage checks the pinned installer and website hashes and starts the gate. Activate checks the reviewed nginx hash, backs up, switches the site, reloads; exceptions restore nginx and the prior site. The script refuses to run on any host other than the production server |
 | Landing copy | `python3 deploy-copy.py --stage …`, `--activate …`, `--rollback <backup folder>` | See `landing/COPY-DEPLOYMENT.md` |
 | Landing host | `python3 deploy-landing.py --stage / --activate / --update / --rollback <folder>` | |
 | Retire old vault web pages | `python3 retire-vault-pages.py --apply / --rollback <folder>` | Keeps every `/app/` route |
@@ -166,20 +166,9 @@ Before a website change, pause the external release witness, publish the approve
 
 Every script compares a reviewed nginx SHA-256 before it writes. Do not run two nginx deployments at the same time.
 
-## Invite codes
+## Invite codes (retired)
 
-Run privately, outside Git:
-
-```text
-python -I download-gate/codes.py --registry PRIVATE/invites.json --output PRIVATE/new-invites.txt --count 10
-python -I download-gate/codes.py --registry PRIVATE/invites.json --revoke INVITATION_ID
-```
-
-- Share one code per tester. Keep the output private.
-- Keep the latest registry, including revoked entries.
-- Upload only the hash registry to the server's invite credential file, root-owned, mode `0600`.
-- Restart **only** `noid-download.service`.
-- Never commit either private file.
+The invite gate is retired since the public download (December 2026). `download-gate/codes.py` is kept only for rollback: if the gate is ever turned back on, create codes privately outside Git, upload only the hash registry (root-owned, mode `0600`) and never commit the private files.
 
 ## Deposit tracker database
 

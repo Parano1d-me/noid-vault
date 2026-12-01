@@ -21,20 +21,16 @@
   </details>
 </header>
 <main class="download-page">
-  <p class="eyebrow">Invite-only beta</p>
+  <p class="eyebrow">Beta for Windows</p>
   <h1>Download NOID Vault.</h1>
   <p>Version 0.1.5 · Windows 10 or later, 64-bit · 125 MB</p>
-  <p class="download-message" role="status">Enter your invite code to download the app.</p>
-  <form class="invite-form" action="/download" method="post" autocomplete="off">
-    <label for="invite-code">Invite code</label>
-    <input id="invite-code" name="invite_code" type="text" required maxlength="64" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="invite-help">
-    <p class="small" id="invite-help">Use the invite code you received from Parano1d.me. Parano1d.me is an independent project. Never enter your wallet recovery code here.</p>
-    <button class="btn btn-wide" type="submit">Download for Windows</button>
-  </form>
+  <a class="btn btn-wide dl-get" href="/download/NOID-Vault-0.1.5-Setup.exe">Download for Windows</a>
+  <p class="small">Read the source code on <a href="https://github.com/Parano1d-me/noid-vault">GitHub</a> before you install.</p>
   <p class="small">Close NOID Vault before running Setup. Open the installed app from Start. Your wallet data is kept when you upgrade or uninstall.</p>
   <p class="small"><strong>Write down your recovery code.</strong> When you create a wallet, the app shows it only once and can never show it again.</p>
-  <p class="small">This beta is not code-signed. Windows may warn about an unknown publisher.</p>
-  <details class="download-checksum"><summary>Verify the download · SHA-256</summary><code>09d53e888e382a68b5165c16e499527a363fdc39cdadcd797633a2ed5a307e17</code></details>
+  <p class="small"><strong>Use small amounts.</strong> The app and the NOID proof cryptography have not had an independent security audit yet.</p>
+  <p class="small">This beta is not code-signed. Windows may warn about an unknown publisher. This website never asks for your recovery code.</p>
+  <details class="download-checksum"><summary>Verify the download · SHA-256</summary><code>09d53e888e382a68b5165c16e499527a363fdc39cdadcd797633a2ed5a307e17</code><p class="small">In PowerShell, in the folder with the file:</p><code>Get-FileHash .\NOID-Vault-0.1.5-Setup.exe -Algorithm SHA256</code></details>
   <p><a href="/">Back to NOID Vault</a></p>
 </main>
 </body>

@@ -1,4 +1,7 @@
-"""Offline operator tool. Plaintext invites go only to the named private output file."""
+"""Offline operator tool. Plaintext invites go only to the named private output file.
+
+RETIRED: the public download replaced the invite gate; kept only for rollback.
+"""
 import argparse
 import base64
 import json

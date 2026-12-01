@@ -84,7 +84,7 @@ New profiles need a linked wallet with at least 10 NOID to create and receive in
 
 ### Does the website connect to my wallet?
 
-No. It runs no scripts and never asks for your recovery code. Your invite code is separate from your recovery code. See [Website and download](Website-and-download.md).
+No. It runs no scripts and never asks for your recovery code. See [Website and download](Website-and-download.md).
 
 ### Why does Windows warn about an unknown publisher?
 

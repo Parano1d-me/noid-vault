@@ -36,7 +36,7 @@ Some of these start the real service process on loopback with a throwaway key an
 | Command | Covers |
 |---|---|
 | `python tests/deposit-tracker.test.py` | Deposit tracker |
-| `python -I -m unittest discover -s download-gate -p test_service.py -v` | Invite download gate |
+| `python -I -m unittest discover -s download-gate -p test_service.py -v` | Retired invite download gate |
 | `python -I -m unittest discover -s website-info -p test_deploy.py -v` | Website deploy checks |
 | `python -I -m unittest discover -s landing -p test_deploy_copy.py -v` | Landing copy deploy |
 

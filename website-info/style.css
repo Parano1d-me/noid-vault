@@ -285,6 +285,7 @@ details p{margin:0 0 20px;color:var(--muted)}
 .invite-form .small{margin:0 0 6px}.invite-form button{font:inherit;cursor:pointer}
 .download-checksum{margin-top:20px}.download-checksum summary{cursor:pointer;font-size:.85rem}
 .download-checksum code{display:block;overflow-wrap:anywhere;font-size:.76rem;margin-top:12px;line-height:1.7}
+.dl-get{margin-top:24px}
 .download-page{max-width:680px;margin:0 auto;padding:60px 22px 90px}
 .download-page h1{font-size:clamp(2rem,7vw,3rem);line-height:1.15;margin:20px 0}
 .download-message{padding:14px;border:1px solid var(--line-2);border-radius:10px}

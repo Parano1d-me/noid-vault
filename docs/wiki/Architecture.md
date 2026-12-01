@@ -17,7 +17,7 @@ This page shows the parts of NOID Vault, who holds what, how a withdrawal flows 
 | Native gateway | Server | `native-gateway/` | Narrow, filtered access to a NOID node |
 | Holder service | Server | `multichain/phone/holder.py` | Checks the 10 NOID holder rule for new Base/Solana vaults |
 | Deposit tracker | Server | `deposit-tracker/` | Read-only list of incoming deposits for History |
-| Website and download gate | Server | `website-info/`, `landing/`, `download-gate/` | Static information site, invite-only installer download |
+| Website and download gate | Server | `website-info/`, `landing/`, `download-gate/` | Static information site and public installer download (the invite gate in `download-gate/` is retired) |
 | Public RPC providers | Third parties | `independent-exit/signer-config.mjs`, `solana/config.mjs` | Two per chain; the app reads chain state from both |
 | Public NOID explorer | Third party | `independent-exit/native-witness.mjs` | Second view for native NOID confirmations |
 

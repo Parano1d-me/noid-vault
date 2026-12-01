@@ -251,7 +251,7 @@ Counting `status`, `resume` and `withdraw` per withdrawal means users behind one
 
 ## Download gate
 
-See [Website and download](Website-and-download.md#invite-only-download).
+See [Website and download](Website-and-download.md#public-download).
 
 ---
 

@@ -20,7 +20,9 @@ class DownloadGateTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.registry = Path(self.temp.name) / 'invites.json'
         self.write_registry(True)
-        self.server = gate.make_server(('127.0.0.1', 0), self.registry, ROOT.parent / 'website-info/download.html')
+        page = Path(self.temp.name) / 'download.html'
+        page.write_text('<p>' + gate.MESSAGE + '</p><code>' + gate.SHA256 + '</code>', encoding='utf-8')
+        self.server = gate.make_server(('127.0.0.1', 0), self.registry, page)
         thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         thread.start()
         self.addCleanup(self.server.server_close)

@@ -1,4 +1,7 @@
-"""Invite-only installer delivery. Loopback only; no wallet access or outbound calls."""
+"""Invite-only installer delivery. Loopback only; no wallet access or outbound calls.
+
+RETIRED: the public download replaced the invite gate; kept only for rollback.
+"""
 import argparse
 import hashlib
 import hmac

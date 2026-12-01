@@ -30,7 +30,7 @@ Read more in the [wiki](docs/wiki/Home.md).
 
 ## Download
 
-The current release is **NOID Vault 0.1.5** for Windows (x64). The download is invite-only for now:
+The current release is **NOID Vault 0.1.5** for Windows (x64). Download it from
 <https://parano1d.me/download>.
 
 Check the installer before you run it:
@@ -67,7 +67,7 @@ The contract sources are in `multichain/contracts/`; the deployment record of th
 | `native-gateway/`, `multichain/phone/` | Native NOID gateway, holder service and native WASM sources |
 | `deposit-tracker/` | Incoming deposit history service |
 | `multichain/contracts/`, `multichain/streaming-mainnet/source/` | Base contracts and Solana vault program source |
-| `website-info/`, `landing/`, `download-gate/` | Static website and the invite download gate |
+| `website-info/`, `landing/`, `download-gate/` | Static website and the (retired) invite download gate |
 | `server-migration/`, `ops/` | Server install and operations scripts |
 | `tests/` | Test suite |
 | `docs/wiki/` | Documentation |

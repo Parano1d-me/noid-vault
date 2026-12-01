@@ -87,7 +87,7 @@ From the code and the docs in this repository:
 
 The current list of public known limitations is on [Known issues](Known-issues.md).
 - The deposit tracker's registration is a public, bounded resource (10,000 watches). It is not an authenticated ownership service. It is display only.
-- Invite codes control distribution only. Anyone with the installer can copy it.
+- The installer is a public download. Check its SHA-256 against the download page and this repository before you run it.
 - Cross-machine equality of the Windows build depends on a recorded CI run for that exact commit (see [Building from source](Building-from-source.md)).
 
 ## Safe use

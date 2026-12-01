@@ -18,7 +18,7 @@ The release bundle removes every `NOID_` variable before the app loads, so test 
 
 ## Install
 
-1. Get the installer through the invite-only download on the website. See [Website and download](Website-and-download.md).
+1. Download the installer from <https://parano1d.me/download> and check its SHA-256. See [Website and download](Website-and-download.md).
 2. Check the installer's SHA-256 against the value published beside the download. In PowerShell: `Get-FileHash .\NOID-Vault-<version>-Setup.exe -Algorithm SHA256`.
 3. Close NOID Vault if it is running. Setup refuses to install or uninstall while the wallet runs. It never force-closes the app.
 4. Run Setup and approve Windows elevation. Windows may warn about an unknown publisher, because the installer is not signed.

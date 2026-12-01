@@ -1,4 +1,7 @@
-"""Bounded release checks against the owner's origin; never prints invitation codes."""
+"""Bounded release checks against the owner's origin; never prints invitation codes.
+
+RETIRED: the public download replaced the invite gate; kept only for rollback.
+"""
 import argparse
 import hashlib
 import json

@@ -1,4 +1,7 @@
-"""Explicit noid-production-only staging/activation for the invitation download."""
+"""Explicit noid-production-only staging/activation for the invitation download.
+
+RETIRED: the public download replaced the invite gate; kept only for rollback.
+"""
 import argparse
 import hashlib
 import json

@@ -185,18 +185,14 @@
       <h2>Your wallet lives in the app.</h2>
       <p>Balances, deposit addresses and payments are in the NOID Vault app for Windows. Unlock with Windows Hello. This website never asks for your recovery code.</p>
       <div class="dl-card">
-        <div class="dl-head"><img src="vault-logo.png" alt="" width="40" height="40"><div><b>NOID Vault for Windows</b><small>Version 0.1.5 · Invite-only beta</small></div></div>
-        <form class="invite-form" action="/download" method="post" autocomplete="off">
-          <label for="invite-code">Invite code</label>
-          <input id="invite-code" name="invite_code" type="text" required maxlength="64" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="invite-help">
-          <p class="small" id="invite-help">Enter the invite code you received from Parano1d.me. Parano1d.me is an independent project. Never enter your wallet recovery code here.</p>
-          <button class="btn btn-wide" type="submit">Download for Windows</button>
-        </form>
-        <p class="small">No invite code? Ask at <a href="mailto:dev@parano1d.me">dev@parano1d.me</a>.</p>
+        <div class="dl-head"><img src="vault-logo.png" alt="" width="40" height="40"><div><b>NOID Vault for Windows</b><small>Version 0.1.5 · Beta for Windows</small></div></div>
+        <a class="btn btn-wide dl-get" href="/download/NOID-Vault-0.1.5-Setup.exe">Download for Windows</a>
         <p class="small">125 MB · Windows 10 or later, 64-bit. Close NOID Vault, run Setup, then open NOID Vault from Start. No command-line setup is needed.</p>
         <p class="small"><strong>Write down your recovery code.</strong> When you create a wallet, the app shows it only once and can never show it again.</p>
+        <p class="small"><strong>Use small amounts.</strong> The app and the NOID proof cryptography have not had an independent security audit yet.</p>
         <p class="small">This beta is not code-signed. Windows may warn about an unknown publisher. Your wallet data is kept when you upgrade or uninstall.</p>
-        <details class="download-checksum"><summary>Verify the download · SHA-256</summary><code>09d53e888e382a68b5165c16e499527a363fdc39cdadcd797633a2ed5a307e17</code></details>
+        <details class="download-checksum"><summary>Verify the download · SHA-256</summary><code>09d53e888e382a68b5165c16e499527a363fdc39cdadcd797633a2ed5a307e17</code><p class="small">In PowerShell, in the folder with the file:</p><code>Get-FileHash .\NOID-Vault-0.1.5-Setup.exe -Algorithm SHA256</code></details>
+        <p class="small">Read the source code on <a href="https://github.com/Parano1d-me/noid-vault">GitHub</a> before you install.</p>
       </div>
     </div>
   </section>
@@ -208,6 +204,7 @@
     <details><summary>Do my coins leave Base or Solana?</summary><p>No. They stay ordinary coins on the same chain. Only the lock changes: your vault pays out for a valid NOID proof, nothing else. Coins in another wallet are protected only after you deposit them.</p></details>
     <details><summary>What does "quantum-resistant" mean here?</summary><p>Vault ownership is checked with a hash-based NOID proof instead of an elliptic-curve signature. It is designed to resist quantum attacks on elliptic-curve signatures. The NOID proof protects your vault, not the whole network: Base and Solana themselves, your passkey and the networks' own transactions still use conventional signatures. The cryptography is waiting for an independent specialist review.</p></details>
     <details><summary>Does this website connect to my wallet?</summary><p>No. It runs no code and never asks for your recovery code. Everything that moves funds happens in the app on your computer.</p></details>
+    <details><summary>What if the recipient refuses the payment?</summary><p>On the Base vault the withdrawal fee is paid first. If the recipient refuses the payment, the fee is still paid and the amount stays in your vault. The app checks the recipient before it builds the NOID proof, so this is rare.</p></details>
     <details><summary>Do I need a separate account for fees?</summary><p>No. Vault withdrawals pay their fee from the vault, and the app shows the fee before you approve.</p></details>
     <details><summary>What if I close the app during a withdrawal?</summary><p>Open it again and unlock. Each unfinished withdrawal has its own Resume button, so the same payment is checked instead of sent twice.</p></details>
   </section>
@@ -217,7 +214,7 @@
 <footer class="foot">
   <a class="brand" href="/"><img src="vault-logo.png" width="28" height="28" alt="">Parano1d.me <span>Vault</span></a>
   <p>Your coins. Your chains. A quantum-resistant lock.</p>
-  <nav aria-label="Footer"><a href="wiki">Wiki</a><a href="#why">Security</a><a href="#download">Get the app</a><a href="mailto:dev@parano1d.me">Contact</a></nav>
+  <nav aria-label="Footer"><a href="wiki">Wiki</a><a href="#why">Security</a><a href="#download">Get the app</a><a href="https://github.com/Parano1d-me/noid-vault">Source code</a><a href="mailto:dev@parano1d.me">Contact</a></nav>
 </footer>
 </body>
 </html>

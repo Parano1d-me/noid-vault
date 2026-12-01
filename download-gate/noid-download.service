@@ -1,3 +1,4 @@
+# RETIRED: the public download replaced the invite gate; kept only for rollback.
 [Unit]
 Description=NOID invitation-gated installer download
 After=network.target
