@@ -1,4 +1,4 @@
-// Makes the app screenshots in this folder. Headless only, synthetic data only:
+// Makes the app screenshots and the website hero picture in this folder. Headless only, synthetic data only:
 // the real renderer (independent-exit/desktop) runs against a fake signer bridge.
 // No Electron, no network, no recovery code. Run from the repo root:
 //   node docs/images/make-screenshots.mjs
@@ -77,7 +77,7 @@ await page.evaluate(() => status('')); await shot(page, 'app-review.png');
 await page.evaluate(() => {
   step('send-progress');
   [...document.getElementById('steps').children].forEach((item, index) => { item.className = index === 0 ? 'done' : index === 1 ? 'now' : ''; });
-  status('Sending the NOID proof to the withdrawal service.');
+  status('');
 });
 await shot(page, 'app-progress.png');
 await page.click('#tab-history'); await page.waitForSelector('#history-list li');
