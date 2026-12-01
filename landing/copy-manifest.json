@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "beforeIndexSha256": "cc0da2feb747a730981db93b483f458043fde501fad8fca2a60b6a446eead359",
+  "afterIndexSha256": "7c33436b1247587a02ef26425a33558c1ae600f8c13a513dda08af2f15111db6",
+  "unchangedFiles": {
+    "walkthrough.js": "571909d5d09b2bdabf16de55a78692ce6164fff6f431080c7a5af7903544e641",
+    "logo.png": "725524b5d256eda1da17b9060976c3ad5daedbbd1e46cf5ca6fe68fb7bed268e"
+  },
+  "websiteGateSha256": "2a6b105fdb88d7e39bd690958c343520b38f1f4133b8b6e15ceec15c47e56bb5",
+  "websiteManifestSha256": "a8718e847caa820d04b4bd388f41dd8af91fe68de4cbd53eaa614eb05530185b",
+  "appReleaseCommit": "b4c34eb295ef005a1e90a1a8457bbac2b7760d2a"
+}

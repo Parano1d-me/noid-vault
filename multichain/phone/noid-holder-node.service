@@ -1,0 +1,17 @@
+[Unit]
+Description=NOID mainnet balance verification node
+After=network-online.target
+[Service]
+DynamicUser=yes
+StateDirectory=noid-holder-node
+StateDirectoryMode=0700
+UMask=0077
+WorkingDirectory=/var/lib/noid-holder-node
+ExecStart=/usr/local/lib/noid-reserve/parano1d --mode node --config /var/lib/noid-holder-node/node.toml --data-dir /var/lib/noid-holder-node/data --p2p-listen 127.0.0.1:19600 --rpc-listen 127.0.0.1:19601
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target

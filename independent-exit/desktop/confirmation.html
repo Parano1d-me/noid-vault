@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review payment — NOID Vault</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="confirmation.css"></head>
+<body class="approval-overlay">
+<section id="approval-dialog" class="approval-card" role="dialog" aria-modal="true" aria-labelledby="approval-title" aria-describedby="approval-intro">
+<div class="approval-body">
+<div class="approval-brand"><img src="vault-logo.png" alt="" width="28" height="28"><span>NOID Vault</span></div>
+<h1 id="approval-title">Review payment</h1>
+<p id="approval-intro" class="hint">Check the recipient, amount and fee before you approve.</p>
+<dl id="approval-summary"></dl>
+<details id="approval-technical"><summary>Technical details</summary><pre id="approval-detail"></pre></details>
+</div>
+<div class="approval-actions"><button id="approval-cancel" type="button" autofocus>Cancel</button><button id="approval-confirm" type="button" class="primary" disabled>Approve</button></div>
+</section>
+<script type="module" src="confirmation.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* This document is served in an isolated, sandboxed in-app approval view. */
+html{height:100%;background:transparent}
+body.approval-overlay{min-height:100%;height:100%;background:#112e248c;display:grid;place-items:center;padding:clamp(12px,4vw,36px);overflow:auto}
+.approval-card{display:flex;flex-direction:column;min-width:0;width:min(100%,720px);max-height:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 80px #081c2940;overflow:hidden}
+.approval-body{padding:clamp(20px,4vw,32px);overflow:auto;min-height:0;overscroll-behavior:contain}
+.approval-brand{display:flex;align-items:center;gap:9px;margin-bottom:22px;font-size:14px;color:var(--green);font-weight:650}
+.approval-brand img{object-fit:contain}
+#approval-title{font-size:28px;line-height:1.2;letter-spacing:-.8px;overflow-wrap:anywhere}
+#approval-intro{margin:12px 0 24px}
+#approval-summary{padding:20px;border:1px solid var(--line);border-radius:12px;background:#f6f8f2}
+#approval-detail{margin-bottom:0;font-size:12px;user-select:text}
+.approval-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:20px clamp(20px,4vw,32px);background:#fbfcf7;border-top:1px solid var(--line);flex:none}
+.approval-actions button{min-width:112px;max-width:100%}
+@media(prefers-reduced-motion:no-preference){.approval-card{animation:approval-arrive .18s ease-out}}
+@keyframes approval-arrive{from{opacity:0;transform:translateY(6px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.approval-card{border-radius:16px}#approval-title{font-size:24px}#approval-summary{padding:16px}.approval-actions{gap:10px}.approval-actions button{min-width:0}}
+@media(forced-colors:active){body.approval-overlay{background:Canvas}.approval-card{border:2px solid CanvasText;box-shadow:none}.approval-actions{border-color:CanvasText}}

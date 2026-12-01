@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { Interface, ZeroAddress } from 'ethers';
+import { buildBaseProofCalls } from '../multichain/phone/base-proof-plan.mjs';
+import { feeDigest } from '../multichain/src/fee-intent.mjs';
+import { baseMainnet } from '../multichain/phone/base-config.mjs';
+const owner = '0x'+'23'.repeat(32);
+const vault = '0x1111111111111111111111111111111111111111';
+const payer = '0x2222222222222222222222222222222222222222';
+const factoryInterface = new Interface(['function create(bytes32 owner,uint256 index)']);
+const vaultInterface = new Interface(['function authorize((address,address,uint256,uint256,address,uint256),(uint256[268],bytes[7],uint256,uint256[12],uint256[3],uint256),(bytes[8],bytes[8],uint256[2])[],bytes)']);
+const base = {evaluations:Array(268).fill('0'),roots:Array(7).fill('0x'+'00'.repeat(64)),finalPolynomial:'0',outputs:Array(12).fill('0'),outerInverses:['0','0','0'],queryPowWitness:'0'};
+const query = {leaves:Array(8).fill('0x00'),paths:Array(8).fill('0x00'),inverses:['0','0']};
+const calls = [];
+const prepared = [1n]; prepared.toArray = () => [1n];
+const checker = {interface:new Interface(['function prepareCache() returns (tuple(uint256) cached)']), commitment:async()=>owner,prepareCache:async()=>prepared,checkQueries:async (_b,i,q)=>{calls.push([i,q.length]);return true}};
+const digest=feeDigest({chainId:8453,vault,parameters:baseMainnet.parameters,nonce:0,asset:ZeroAddress,recipient:payer,amount:1,expiry:100,relayer:payer,feeWei:0,domain:baseMainnet.feeDomain});
+const args = {vault,owner,payment:[ZeroAddress,payer,1,100,payer,0],nonce:0,...digest,fixture:{base,queries:Array(64).fill(query)},factoryInterface,vaultInterface,checker,initialized:false};
+test('creates unsigned first-use and seven correctly ordered proof calls',async()=>{
+ const result=await buildBaseProofCalls(args);
+ assert.equal(result.length,8);
+ assert.deepEqual(calls,[[0,12],[12,12],[24,12],[36,12],[48,12],[60,4]]);
+ assert.equal(factoryInterface.parseTransaction(result[0]).args.owner,owner);
+ assert.equal(vaultInterface.parseTransaction(result[1]).args[2].length,0);
+});
+test('rejects altered authority, fee and incomplete proof',async()=>{
+ await assert.rejects(()=>buildBaseProofCalls({...args,payment:[ZeroAddress,payer,1,100,payer,1]}),/Invalid/);
+ await assert.rejects(()=>buildBaseProofCalls({...args,owner:'0x'+'99'.repeat(32)}),/authority/);
+ await assert.rejects(()=>buildBaseProofCalls({...args,fixture:{base,queries:[query]}}),/query count/);
+ await assert.rejects(()=>buildBaseProofCalls({...args,nonce:1}),/does not match/);
+});

@@ -1,0 +1,7 @@
+reserve_tx_tree.rs is an unmodified copy of noid_chain/src/tx_tree.rs from
+Parano1d commit 848209d5db75137483cb41a94b310ad11463473f (Apache-2.0).
+Upstream: https://github.com/ignotusnemo/parano1d
+SHA-256 (LF bytes): e97e76d3956fc4ddf58f0ec59a0c516c001b34b0ce6ea779722f0ded85f410e8
+It uses the same pinned noid_poseidon2b dependency as the existing native wallet.
+Full upstream LICENSE and NOTICE are shipped as independent-exit/desktop/protocol-license.txt
+and protocol-notice.txt. The new wrapper is independently written application glue.

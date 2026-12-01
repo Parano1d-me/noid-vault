@@ -1,0 +1,54 @@
+{
+  "expected": {
+    "count": 2,
+    "index": 1,
+    "receipt": {
+      "coinbase": false,
+      "contract": null,
+      "development_payout": false,
+      "fee_micronoid": 9000,
+      "input_owner": "o1qyqszqgpqyqszqgpqyqszqgpqyqszqgpqyqszqgpqyqszqgpqyqs8ldvsz",
+      "input_sum_micronoid": "1000000",
+      "inputs": [
+        {
+          "amount_micronoid": 1000000,
+          "creation_id": "9223372036855087119",
+          "native": false,
+          "owner": "o1qyqszqgpqyqszqgpqyqszqgpqyqszqgpqyqszqgpqyqszqgpqyqs8ldvsz",
+          "slot_index": 1
+        }
+      ],
+      "live_inputs": 1,
+      "live_outputs": 2,
+      "output_sum_micronoid": "991000",
+      "outputs": [
+        {
+          "amount_micronoid": 5000,
+          "native": false,
+          "owner": "o1qgpqyqszqgpqyqszqgpqyqszqgpqyqszqgpqyqszqgpqyqszqgpq2f2t92",
+          "slot_index": 9
+        },
+        {
+          "amount_micronoid": 986000,
+          "native": false,
+          "owner": "o1qyqszqgpqyqszqgpqyqszqgpqyqszqgpqyqszqgpqyqszqgpqyqs8ldvsz",
+          "slot_index": 10
+        }
+      ],
+      "trade_count": 0,
+      "txid": "5e6e068c00bed144fd913ce70460a566eafb52f66645d464c681c20759e79f0d"
+    },
+    "txRoot": "2e99522ca45c02c95f256619f64749855a85116a8a9b03719896ddc4fd8f9eea",
+    "txid": "5e6e068c00bed144fd913ce70460a566eafb52f66645d464c681c20759e79f0d",
+    "verified": true
+  },
+  "request": {
+    "intentHex": "a301000303030303030303030303030303030303030303030303030303030303030303282300000000000001010101010101010101010101010101010101010101010101010101010101010100000040420f00000000000fc0040000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009000000881300000000000002020202020202020202020202020202020202020202020202020202020202020a000000900b0f00000000000101010101010101010101010101010101010101010101010101010101010101010f0000000000",
+    "txRoot": "2e99522ca45c02c95f256619f64749855a85116a8a9b03719896ddc4fd8f9eea",
+    "txid": "5e6e068c00bed144fd913ce70460a566eafb52f66645d464c681c20759e79f0d",
+    "txids": [
+      "0707070707070707070707070707070707070707070707070707070707070707",
+      "5e6e068c00bed144fd913ce70460a566eafb52f66645d464c681c20759e79f0d"
+    ]
+  }
+}

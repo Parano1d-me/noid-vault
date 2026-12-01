@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOID Vault</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f8f9f4;color:#162b21;font:18px/1.55 system-ui,sans-serif}main,header{max-width:1000px;margin:auto;padding:24px}header{display:flex;align-items:center;gap:12px;font-weight:700}header img{width:40px;height:40px;object-fit:contain}.hero{background:#172e24;color:white;border-radius:24px;padding:clamp(28px,6vw,80px)}h1{font-size:clamp(38px,6vw,64px);line-height:1.08;margin:0;letter-spacing:-.045em}.hero p{max-width:56ch;color:#dfebe1}a{display:inline-block;background:#d9f3aa;color:#172e24;font-weight:650;padding:12px 20px;border-radius:10px;text-decoration:none}section+section{margin-top:36px}h2{letter-spacing:-.03em}.vault-flow { list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:0; margin:0; }
+.vault-flow li { position:relative; padding:20px 24px; }
+.vault-flow li + li { border-left:1px solid var(--line); }
+.vault-flow li + li::before { content:"›"; position:absolute; left:-7px; top:20px; background:white; color:#497630; text-align:center; width:14px; }
+.vault-flow p { font-size:.93rem; line-height:1.5; margin:.5em 0 0; color:var(--muted); }
+@media(max-width:800px) {
+  .vault-flow {grid-template-columns:1fr}
+  .vault-flow li + li {border-left:0;border-top:1px solid var(--line)}
+  .vault-flow li + li::before {content:"↓";left:24px;top:-10px}
+}
+@media(prefers-reduced-motion:reduce) { #replay-guide {display:none} }
+.guide-icon {
+  display:block; width:46px; height:46px; padding:5px; margin-bottom:12px;
+  border:1px solid #d7e4cd; border-radius:13px; background:#edf5e4;
+  stroke:#2e513e; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; fill:none;
+}
+.guide-detail { stroke:#42762e; stroke-width:2.4; }
+.guide-icon[data-motion="dial"] .guide-detail { transform-origin:21px 20px; }
+
+:root{--line:#dbe2d8;--muted:#53645a}.vault-flow{background:white;border:1px solid var(--line);border-radius:16px}.guide-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}button{cursor:pointer;color:#244b34;background:white;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit;font-size:15px}</style></head><body><header><img src="/logo.png" alt="">NOID Vault</header><main><section class="hero"><h1>Your vault on Base and Solana</h1><p>Hold ETH or USDC on Base, and SOL or USDC on Solana when the network is ready. Your device builds a NOID proof for each approved withdrawal.</p><a href="https://vault.parano1d.me/guide.html">Read the app guide</a><p>Beta access requires a username and password.</p></section><section><div class="guide-heading"><h2>How the vault works</h2><button type="button" id="replay-guide">Replay flow</button></div><ol class="vault-flow" id="vault-flow">
+            <li><svg class="guide-icon" data-motion="dial" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="7" y="7" width="26" height="26" rx="5"/><path d="M6 14h3m-3 12h3"/><circle cx="21" cy="20" r="7"/><g class="guide-detail"><path d="M21 14v6l5 3m-5-3-5 3"/></g></svg><b>Set up your vault</b><p>Hold 10 NOID, create a passkey and save your recovery code.</p></li>
+            <li><svg class="guide-icon" data-motion="drop" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M6 24l3 8h22l3-8M7 24h7l2 3h8l2-3h7"/><g class="guide-detail"><path d="M20 6v15m-6-6 6 6 6-6"/></g></svg><b>Choose your network</b><p>Use the matching vault address for ETH or USDC on Base, or SOL or USDC on Solana.</p></li>
+            <li><svg class="guide-icon" data-motion="check" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="8" y="4" width="20" height="31" rx="4"/><path d="M15 8h6m-5 22h4"/><circle cx="26" cy="22" r="8" fill="#e4f2cf"/><path class="guide-detail" pathLength="1" d="m22 22 3 3 5-6"/></svg><b>Review and approve</b><p>Check the recipient, amount and fee. Approve with your passkey so this device can build the NOID proof.</p></li>
+            <li><svg class="guide-icon" data-motion="slide" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M7 15V9l20-3v9"/><rect x="6" y="14" width="28" height="19" rx="4"/><path d="M34 21h-7a3 3 0 0 0 0 6h7"/><g class="guide-detail"><path d="M8 23h11m-4-4 4 4-4 4"/></g></svg><b>Receive on your network</b><p>The network verifies the proof and the vault pays the recipient. Review the current fee and funding details in the app.</p></li>
+          </ol><p>Hold at least 10 NOID in your linked wallet to create a vault or use the deposit screen. The app handles Base and Solana vault withdrawal fees without a separate gas account. You can withdraw or recover your vault even if your NOID balance drops below 10.</p></section></main><script src="/walkthrough.js" defer></script></body></html>

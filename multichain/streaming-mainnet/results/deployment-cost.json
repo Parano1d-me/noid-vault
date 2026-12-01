@@ -1,0 +1,8 @@
+{
+  "programRentLamports": 1441546520,
+  "remainingDeploymentWalletLamports": 6853482,
+  "netDeploymentDebitLamports": 1443146518,
+  "feeLamports": 1599998,
+  "publicWebBundle": "reserve-f30302047837da.js",
+  "userWithdrawalGasPaidFromDeploymentWallet": false
+}

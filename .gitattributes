@@ -1,0 +1,2 @@
+# Proof parameters are compared byte-for-byte with generated Solidity.
+independent-exit/VParameters.sol text eol=lf

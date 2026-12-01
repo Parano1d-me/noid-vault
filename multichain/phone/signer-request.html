@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOID signer request — test only</title><link rel="stylesheet" href="signer-request.css"></head>
+<body><main><h1>Prepare a signer request</h1><p class="warning">Development preview for synthetic tests only. Do not enter recovery codes or use real funds.</p>
+<p>Enter payment details here, then paste the request into the separate test signer. The signer independently displays the details before approval.</p>
+<label>Wallet<select id="vault"><option value="current">Current Base vault</option><option value="legacy">Legacy Base vault</option><option value="native">Native NOID wallet</option></select></label>
+<label>Operation<select id="operation"><option value="vault">Vault withdrawal</option><option value="gas-transfer">Recover previously funded gas account ETH</option></select></label>
+<label>Asset<select id="asset"><option>ETH</option><option>USDC</option><option>NOID</option></select></label>
+<label>Recipient<input id="recipient" autocomplete="off" spellcheck="false"></label><label>Amount<input id="amount" inputmode="decimal" autocomplete="off"></label>
+<button id="prepare" type="button">Prepare request</button><label>Request<textarea id="request" readonly rows="7"></textarea></label><button id="copy" type="button" disabled>Copy request</button><p id="status" role="status"></p>
+</main><script type="module" src="signer-request-page.mjs"></script></body></html>

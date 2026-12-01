@@ -1,0 +1,17 @@
+{
+  "network": "base-mainnet",
+  "chainId": 8453,
+  "factory": "0x049592eF52C6cb74bCF8d8c514dC4E054F78Fbeb",
+  "factoryCodeHash": "0x187e2317b80ed8f6cdec7664003a53686f49d654b9cda8089cb7edea4ad2c091",
+  "factoryCreationHash": "0xf8ac429ffaeff41006e377779ac39f83be18062fb0a4e51dcc960b6e9941ac55",
+  "vaultCreationHash": "0x9058e8ef766475d1156884b5628f01332017497ab5d99086faa7b0ca76fb3bf4",
+  "verifier": "0xd49617c1C0414ba1205524C24ca34DC440C03459",
+  "parameters": "0xa692e546bbc0778766470ec85997ed100e3565d13e9fe13574ef2ab5b621662e",
+  "usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "deployer": "0x3fd6751F4a0b057edb123826d0f849c3e1b6f2F7",
+  "tx": "0x210b9ab2b620c2f18df772b5f1afbdcd4553f9cd99861f18b8f7723ed16df990",
+  "block": 64120628,
+  "gasUsed": "1581160",
+  "confirmations": 10,
+  "compiler": "0.8.30+commit.73712a01.Emscripten.clang"
+}

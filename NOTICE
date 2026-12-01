@@ -1,0 +1,38 @@
+NOID Vault
+Copyright 2026 The NOID Vault authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The Solidity sources in multichain/contracts/*.sol carry an MIT SPDX header
+(SPDX-License-Identifier: MIT). They stay under the MIT License inside this
+Apache-2.0 repository.
+
+-------------------------------------------------------------------------------
+Third-party components
+-------------------------------------------------------------------------------
+
+Parano1dX (NOID proof prover; independent-exit/prover.wasm, site/prover.wasm)
+  Source: https://git.parano1d.org/ignotusnemo/parano1dx
+  Commit: 11b17282d2d7acd84ad5e5538a1c9a41c7d8d95c
+  License: Apache-2.0
+
+Parano1d (native NOID chain; multichain/phone/reserve_tx_tree.rs is an
+unmodified copy of noid_chain/src/tx_tree.rs at commit 848209d)
+  Source: https://github.com/ignotusnemo/parano1d
+  License: Apache-2.0
+  The full upstream LICENSE and NOTICE are in
+  independent-exit/desktop/protocol-license.txt and protocol-notice.txt.
+
+Native NOID WASM (multichain/phone/reserve-native-simd.wasm)
+  Built from https://github.com/noidwallet/noid-wallet at commit
+  139921c901055a70b61831c3fcde4c440599cfb6 plus this repository's
+  multichain/phone/reserve_native.rs and reserve_verify.rs.
+  See independent-exit/rebuild-wasm.sh.
+
+Solana vault program (multichain/streaming-mainnet/source/)
+  Includes vendored crates under source/vendor/, each with its own license
+  file (Apache-2.0 / MIT).
+
+DM Sans font (independent-exit/desktop/dm-sans.woff2, website-info/dm-sans.woff2)
+  Copyright 2014 The DM Sans Project Authors
+  License: SIL Open Font License 1.1 (see font-license.txt next to the font)

@@ -1,0 +1,175 @@
+{
+  "status": "replacement-release-staged-not-approved-for-mainnet",
+  "productionChangedByThisTask": false,
+  "networkTransactionsSentByThisTask": true,
+  "remoteDirectory": "/root/NOID/reserve-multichain/solana-vault-fees",
+  "program": "DrLK9cVnzRnPLSZDS3ecRkzdiTJ5o9Wh6Lrw2fMqTHXg",
+  "mainnetELFSHA256": "9833bc29c499218df5ac086ad510a5812b2f47804a00553cad38c800fe4b96ae",
+  "devnetELFSHA256": "6309323a4e4cdb6c46ec3594700422b16a1bb2e65256e0f4766d606596abda0a",
+  "oldProgram": "EWnbjnvWkmmgRTG3ShVfEjPoGXDL67S5Ay6jN654uvFP",
+  "implementation": {
+    "sameProofBindsRecipientAmountRelayerAndFee": true,
+    "paymentAndFeeAtomicAfterFullVerification": true,
+    "all64QueriesRetained": true,
+    "relayerFrontsAndRecoversBufferRent": true,
+    "userFundsOneVault": true,
+    "USDCFeeCurrency": "SOL in the same vault",
+    "quotePolicy": "Fixed disclosed fee: 154-signature network allowance plus required account setup. Temporary proof buffer rent is excluded. Actual network charges are recorded separately; the difference is not refunded automatically."
+  },
+  "validation": {
+    "realCompiledMainnetProfileSBFPrivateVM": "passed",
+    "realCompiledDevnetProfileSBFPrivateVM": "passed",
+    "SOLAndUSDCHttpRelayPrivateVM": "passed",
+    "gatewayRestartWhileTransactionPending": "passed",
+    "duplicateRequestNoSecondPayment": "passed",
+    "invalidProofNoRelayerSpend": "passed",
+    "desktopAnd390pxBrowserScreens": "passed",
+    "publicDevnet": "passed: desktop SOL withdrawal, fresh-browser recovery and USDC withdrawal; old-to-new SOL and USDC migrations",
+    "publicMainnet": "not deployed: additional deployment funding required",
+    "physicalPhoneTiming": "not measured",
+    "migrationPrivateVM": "passed: original and new compiled verifier, both proof sequences, exact asset/fee debits",
+    "migrationInterruptedAfterAssetMoved": "passed after fixing duplicate worker startup; same transfer receipt after restart",
+    "migrationWrongFeeProof": "rejected before broadcast; both vaults and operator balances unchanged",
+    "migrationReviewDesktopAnd390px": "passed"
+  },
+  "deploymentEstimateLamports": 1449967640,
+  "liveRpcProofBufferRentLamports": 56032400,
+  "estimatedDeploymentBufferAndSmokeLamports": 1509000040,
+  "mainnetDeploymentAccountBalanceLamports": 6853482,
+  "devnetDeploymentAccountBalanceLamports": 1677760,
+  "releaseBlockers": [
+    "Fund the replacement immutable mainnet program and reusable relay buffer. No mainnet transactions have been submitted by this task.",
+    "Deploy and verify the exact tested mainnet ELF, install and check the prepared restricted relay services, and run small mainnet SOL/USDC smoke tests.",
+    "Publish the prepared UI and API route together after service readiness checks. Keep the original program, legacy service, pending withdrawals and gas recovery accessible.",
+    "Existing users move assets only after their own explicit migration review and passkey approval."
+  ],
+  "mainnetFundsSpentByThisTask": false,
+  "guidedMigration": {
+    "approvedByUser": true,
+    "newDepositAddress": true,
+    "recoveryUnchanged": true,
+    "onePasskeyApprovalTwoProofs": true,
+    "bothProofsPreflightBeforeTransfer": true,
+    "separateOnChainAssetAndFeePayments": true,
+    "feePaidFromNewVaultSOL": true,
+    "originalVaultAccountMinimumRemains": true,
+    "legacyPendingAndGasRecoveryRetained": true,
+    "automaticUserFundMovement": false
+  },
+  "measuredDesktopDevnetWithdrawals": [
+    {
+      "asset": "SOL",
+      "signature": "5kHu1bMWCHeiHJXxdMfFMK4hNyzBvmtBv4a26HZTte7YwKn6TMdxQYugJ4Qspt34xv2j6AYeMwKdSocBbp557mVA",
+      "elapsedMs": 205716,
+      "proofMs": 303,
+      "feeLamports": "770000",
+      "networkFeeLamports": "445000"
+    },
+    {
+      "asset": "USDC",
+      "signature": "pQBVQvr7Wa3fMazmVgVbg2gHgqnRMnjWCvciHdbYaDkz8NmzzJzwFjcTbxDvPduLFx9zjmkFy1aKWRV6iSFfavk",
+      "elapsedMs": 214417,
+      "proofMs": 313,
+      "feeLamports": "2258440",
+      "networkFeeLamports": "445000"
+    }
+  ],
+  "measuredDevnetMigrations": [
+    {
+      "asset": "SOL",
+      "passed": true,
+      "environment": "public devnet",
+      "oldVault": "YZrnP4xk6FWF1yEMmDh8Zkn3Vt8EqTY4VRgmnT6nQyd",
+      "newVault": "6mBobopNVjKRXCNHqwX1KQE9Wsi8FiYnoQxyGzcv9B4x",
+      "amount": "18943360",
+      "vaultFeeLamports": "1540000",
+      "proofMs": 1481,
+      "totalMs": 405919,
+      "payouts": [
+        "2cjYpeeYv9S9TgTVWPb6a63utCWUf6RgpSYE3qU8MXAXfsGkQsSDsMXnZGzBVGasB6x7TTmnx9wn2ZrUyzHvAubA",
+        "5UUuNriNnrQdqAhVFBFJGxHNhAJ5zDZQD8TwCBBrToAqYTEfwEQmquezmRdCoQxGF4FLuYsGtwXeKjXGaCCsEvwC"
+      ],
+      "transactions": [
+        86,
+        85
+      ],
+      "bothProofsValidatedBeforeSending": true,
+      "feeFromNewVault": true,
+      "duplicateNoSecondTransfer": true
+    },
+    {
+      "asset": "USDC",
+      "passed": true,
+      "environment": "public devnet",
+      "oldVault": "YZrnP4xk6FWF1yEMmDh8Zkn3Vt8EqTY4VRgmnT6nQyd",
+      "newVault": "6mBobopNVjKRXCNHqwX1KQE9Wsi8FiYnoQxyGzcv9B4x",
+      "amount": "1000",
+      "vaultFeeLamports": "1540000",
+      "proofMs": 795,
+      "totalMs": 420890,
+      "payouts": [
+        "b2EL8ZnscAr8VDqpLac4WMCY5km11qDY255Ued33bFdZaB3QH7AjHkUQVHzdoJP2YAwgqUpqgb9bWpKJ1LcMPht",
+        "3kQJWjhfWjxKUfSFf8VD2kgrQi5T6BLhdf4PcajaGus7ZmMg6NcDrTb76DfSZszcCe8jXBqdBs6yM3QF5gfcX3wf"
+      ],
+      "transactions": [
+        88,
+        86
+      ],
+      "bothProofsValidatedBeforeSending": true,
+      "feeFromNewVault": true,
+      "duplicateNoSecondTransfer": true
+    }
+  ],
+  "mainnetAdditionalFundingRequestedLamports": 1510000000,
+  "mainnetAdditionalFundingBreakdown": {
+    "deploymentIncludingAllowance": 1449967640,
+    "reusableProofBuffer": 56032400,
+    "existingOperatorBalanceLastObserved": 6853482,
+    "estimatedDeploymentBufferAndSmokeTotal": 1509000040,
+    "minimumTopUpAtLastObservation": 1502146558
+  },
+  "mainnetFundingRequestStatus": "User objected to the additional deployment expense. Do not deploy or activate this replacement release.",
+  "existingProgramAlternative": [
+    {
+      "asset": "SOL",
+      "passed": true,
+      "environment": "private VM only",
+      "existingImmutableProgram": "EWnbjnvWkmmgRTG3ShVfEjPoGXDL67S5Ay6jN654uvFP",
+      "exactProductionELF": true,
+      "sameVaultAddress": true,
+      "newDeploymentRequired": false,
+      "proofs": 2,
+      "queriesPerProof": 64,
+      "paymentThenFee": true,
+      "feeAndPaymentAtomic": false,
+      "temporaryBufferFrontedByRelayer": true,
+      "feeLamports": "1540000",
+      "transactions": [
+        85,
+        86
+      ],
+      "vmMilliseconds": 23384
+    },
+    {
+      "asset": "USDC",
+      "passed": true,
+      "environment": "private VM only",
+      "existingImmutableProgram": "EWnbjnvWkmmgRTG3ShVfEjPoGXDL67S5Ay6jN654uvFP",
+      "exactProductionELF": true,
+      "sameVaultAddress": true,
+      "newDeploymentRequired": false,
+      "proofs": 2,
+      "queriesPerProof": 64,
+      "paymentThenFee": true,
+      "feeAndPaymentAtomic": false,
+      "temporaryBufferFrontedByRelayer": true,
+      "feeLamports": "3579280",
+      "transactions": [
+        86,
+        87
+      ],
+      "vmMilliseconds": 24610
+    }
+  ],
+  "existingProgramAlternativeStatus": "Private-VM feasibility passed; no mainnet submission, new frontend integration or public-devnet validation of this alternative yet. Two proofs pay the recipient and then the fee in separate transactions; reusable relay buffer liquidity still required."
+}

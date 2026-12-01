@@ -1,0 +1,9 @@
+NOID Vault
+
+Setup installs the app and adds NOID Vault to the Start menu. No command line, Node.js or Python is needed.
+
+Close NOID Vault before installing or upgrading. Setup does not close an open wallet.
+
+Your wallet and recovery data are kept in your Windows account. Upgrading or uninstalling the app does not delete that data. Keep your recovery backup safe.
+
+This build is not code signed. Windows may show an unknown-publisher warning. Check that your download came from the official NOID website and matches its published SHA-256 before installing.

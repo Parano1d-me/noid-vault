@@ -1,0 +1,26 @@
+[Unit]
+Description=Restricted native NOID desktop gateway
+After=network-online.target noid-holder-node.service
+Wants=noid-holder-node.service
+[Service]
+Type=simple
+DynamicUser=yes
+ExecStart=/usr/bin/node /usr/local/lib/noid-native-app/service.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+UMask=0077
+MemoryMax=192M
+TasksMax=32
+[Install]
+WantedBy=multi-user.target

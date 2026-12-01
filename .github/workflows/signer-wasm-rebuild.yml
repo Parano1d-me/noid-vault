@@ -1,0 +1,28 @@
+name: Private signer WASM source rebuild
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install pinned Rust target
+        run: rustup toolchain install 1.96.0 --profile minimal --target wasm32-wasip1
+      - name: Rebuild and compare with committed WASM
+        # This fresh hosted VM is disposable. The historical absolute Cargo path
+        # is embedded in Rust panic locations, so matching it is a build input.
+        run: sudo env "PATH=$PATH" "RUSTUP_HOME=$HOME/.rustup" CARGO_HOME=/root/NOID/tools/cargo bash independent-exit/rebuild-wasm.sh
+      - name: Keep private rebuild evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signer-wasm-rebuild-evidence
+          retention-days: 3
+          if-no-files-found: warn
+          path: independent-exit/build/wasm-rebuild/

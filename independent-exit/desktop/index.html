@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOID independent signer — development</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div class="brand"><img src="vault-logo.png" alt="" width="38" height="38"><h1>NOID independent signer</h1></div>
+<div id="bar" hidden><div id="vault" role="group" aria-label="Vault"><button type="button" data-mode="v2" aria-pressed="false"><img src="base-mark.svg" alt="">Base</button><button type="button" data-mode="current" aria-pressed="false"><img src="base-mark.svg" alt="">Previous Base</button><button type="button" data-mode="legacy" aria-pressed="false" data-test><img src="base-mark.svg" alt="">Old Base</button><button type="button" data-mode="solana" aria-pressed="false"><img src="solana-mark.svg" alt="">Solana</button><button type="button" data-mode="native" aria-pressed="false"><img src="noid-logo.png" alt="">NOID</button></div><button id="lock" type="button" class="quiet">Lock</button></div></header>
+<p class="warning" data-test>Development build: local Anvil test forks only. Do not enter a real recovery code.</p>
+
+<section id="dev" data-test hidden>
+<label>Recovery code<span> (synthetic only)</span><input id="code" type="password" autocomplete="off" spellcheck="false"></label>
+<label>Test fork RPC<input id="rpc" value="http://127.0.0.1:18589"></label>
+<label>Optional second test RPC<input id="witness-rpc" placeholder="http://127.0.0.1:18589"></label><p>Without a second RPC, receipt verification relies on one provider. Two URLs may still share the same operator.</p>
+<label>Vault<select id="mode"><option value="v2">Base vault</option><option value="current">Previous Base vault</option><option value="legacy">Legacy Base vault</option><option value="native">Native NOID wallet</option></select></label>
+<label>Test NOID node RPC<input id="native-rpc" value="http://127.0.0.1:18590"></label>
+<label>Test holder service<input id="holder-url" placeholder="http://127.0.0.1:…/holder/"></label>
+<label>Test submitter URL<input id="submitter" value="http://127.0.0.1:18591/"></label>
+<label>Test Solana RPC<span> (local stand-in only; empty: no Solana vault)</span><input id="solana-rpc" placeholder="http://127.0.0.1:…"></label>
+<label>Optional second test Solana RPC<input id="solana-witness-rpc"></label>
+<label>Test Solana withdrawal service<input id="solana-service" placeholder="http://127.0.0.1:…/app/solana-mainnet/"></label>
+<button id="unlock">Unlock test vault</button> <button id="wallet-screen" type="button">Open the wallet screen</button><pre id="details"></pre>
+<button id="existing-gas" type="button">View previously funded gas account</button><pre id="existing-gas-details"></pre>
+<label>Payment request from the website<textarea id="request" rows="4" spellcheck="false"></textarea></label><button id="review-request" type="button">Review pasted request</button>
+<label>Operation<select id="operation"><option value="vault">Withdraw from vault (fee from vault ETH)</option><option value="gas-transfer">Recover previously funded gas account ETH</option><option value="legacy-gas">Legacy exit using previously funded gas account (test only)</option></select></label>
+<label>Asset<select id="asset"><option>ETH</option><option>USDC</option></select></label>
+<label>Recipient<input id="recipient" autocomplete="off" spellcheck="false"></label>
+<label>Amount<input id="amount" inputmode="decimal" autocomplete="off"></label>
+<button id="review">Review withdrawal</button><pre id="reviewed"></pre>
+<button id="execute" disabled>Prepare and confirm</button> <button id="resume" disabled>Resume pending withdrawal</button>
+</section>
+
+<section id="setup-code" class="card" hidden>
+<p class="step">Step 1 of 2</p><h2>Enter your recovery code</h2>
+<p>You do this once on this computer. The code stays inside this app and is never sent anywhere.</p>
+<label>Recovery code<input id="new-code" type="password" autocomplete="off" spellcheck="false" placeholder="NR1-…"></label>
+<div class="actions"><button id="code-next" type="button" class="primary">Next</button></div>
+<p class="hint">Starting for the first time?</p><button id="create-wallet" type="button" class="quiet">Create a new wallet</button>
+</section>
+
+<section id="setup-backup" class="card" hidden>
+<p class="step">Step 1 of 2</p><h2>Save your recovery code</h2>
+<p id="backup-once" class="warning"><strong>This is the only time your recovery code is shown.</strong> The app can never show it again, and nobody can reset or recover it for you. If you lose it and then lose this computer or Windows Hello, your funds are gone for good. Write it down now.</p>
+<p>This code opens your NOID wallet and vaults. Keep it somewhere private, on paper, not in a screenshot or a file. Anyone with this code can spend your funds. The app will not send it anywhere.</p>
+<code id="backup-code"></code>
+<label class="inline"><input id="backup-check" type="checkbox"> I wrote down the complete recovery code. I understand it will never be shown again.</label>
+<p class="hint">Next, protect this computer with a passkey. Your NOID wallet can receive funds immediately. Creating and receiving into Base or Solana vaults requires a linked wallet holding at least 10 NOID. You can also link an existing NOID wallet.</p>
+<div class="actions"><button id="backup-back" type="button" class="quiet">Cancel</button><button id="backup-next" type="button" class="primary">Continue</button></div>
+</section>
+
+<section id="setup-password" class="card" hidden>
+<p class="step">Step 2 of 2</p><h2>Choose a password for this app</h2>
+<p>The app stores your recovery code on this computer, locked with this password and with your Windows account. You type the password at every start. If you forget it, you need your recovery code again.</p>
+<label>New password (at least 12 characters)<input id="new-password" type="password" autocomplete="off"></label>
+<label>Repeat password<input id="repeat-password" type="password" autocomplete="off"></label>
+<div class="actions"><button id="setup-back" type="button" class="quiet">Back</button><button id="save" type="button" class="primary">Save and open</button></div>
+</section>
+
+<section id="login" class="card" hidden>
+<h2>Unlock your vault</h2>
+<label>Password<input id="password" type="password" autocomplete="off"></label>
+<p id="forget-warning" class="warning"><strong>Back up your recovery code before forgetting this device.</strong> Keep it somewhere safe outside this app. You will need it to access this wallet again. The app cannot show your recovery code; only your own copy works.</p>
+<div class="actions"><button id="forget" type="button" class="link" aria-describedby="forget-warning">Forget this device</button><button id="open" type="button" class="primary">Unlock</button></div>
+</section>
+
+<section id="setup-passkey" class="card" hidden>
+<p class="step">Step 2 of 2</p><h2>Lock it with Windows Hello</h2>
+<p>The app stores your recovery code on this computer, locked with a passkey. At every start Windows asks for your fingerprint, face or PIN. There is no password to remember.</p>
+<p class="hint">Windows asks you two times now: once to make the passkey and once to check that it works.</p>
+<p class="hint">If Windows Hello is reset or this computer is lost, you need your own copy of the recovery code. The app cannot show it again.</p>
+<div class="actions"><button id="passkey-back" type="button" class="quiet">Back</button><button id="passkey-key" type="button" class="link">Use a security key instead</button><button id="passkey-make" type="button" class="primary">Use Windows Hello</button></div>
+</section>
+
+<section id="login-passkey" class="card" hidden>
+<h2>Unlock your vault</h2>
+<p>Windows asks for your fingerprint, face or PIN.</p>
+<p id="forget-passkey-warning" class="warning"><strong>Back up your recovery code before forgetting this device.</strong> Keep it somewhere safe outside this app. You will need it to access this wallet again. The app cannot show your recovery code; only your own copy works.</p>
+<div class="actions"><button id="forget-passkey" type="button" class="link" aria-describedby="forget-passkey-warning">Forget this device</button><button id="open-passkey" type="button" class="primary">Unlock</button></div>
+</section>
+
+<section id="wallet" hidden>
+<div id="unfinished" aria-label="Unfinished withdrawals" hidden></div>
+<p id="send-notice" class="notice" hidden></p>
+<div id="holder-panel" class="card" hidden>
+<h2>NOID holder eligibility</h2>
+<p class="hint">A linked wallet must hold at least 10 NOID to create and receive into Base or Solana vaults. Native NOID receiving and withdrawals remain available.</p>
+<p id="holder-message" role="status"></p>
+<div class="actions"><button id="holder-native" type="button">Verify this NOID wallet</button><button id="holder-refresh" type="button" class="quiet">Check eligibility</button><button id="holder-external" type="button" class="link">Use an existing NOID wallet</button></div>
+<div id="holder-external-form" hidden>
+<p class="hint">Prove an existing wallet is yours by sending an exact amount between two NOID addresses you control. Keep at least 10 NOID in the sending wallet after that payment and its fee. The app will show the amount first; make the payment in your existing wallet.</p>
+<label>Existing NOID sending address<input id="holder-owner" autocomplete="off" spellcheck="false"></label>
+<label>Second NOID receiving address you control<input id="holder-destination" autocomplete="off" spellcheck="false"></label>
+<button id="holder-start" type="button">Get verification amount</button>
+<p id="holder-payment" class="notice" hidden></p>
+<label>Verification payment transaction ID<input id="holder-txid" autocomplete="off" spellcheck="false"></label>
+<button id="holder-verify" type="button">Check payment</button>
+</div>
+</div>
+<div class="card balances">
+<span class="balance-art" aria-hidden="true"></span>
+<div class="balance"><img id="coin-logo" class="coin-logo" src="ethereum-mark.svg" alt="" width="36" height="36"><span id="eth" class="amount"></span> <span id="coin" class="unit">ETH</span></div>
+<div class="balance" id="usdc-box"><img class="coin-logo" src="usdc-mark.svg" alt="" width="36" height="36"><span id="usdc" class="amount"></span> <span class="unit">USDC</span></div>
+<button id="refresh" type="button" class="quiet">Refresh</button>
+</div>
+<div class="tabs" role="tablist" aria-label="Wallet actions"><button id="tab-receive" type="button" role="tab" aria-selected="true" aria-controls="receive">Receive</button><button id="tab-send" type="button" role="tab" aria-selected="false" aria-controls="send" tabindex="-1">Send</button><button id="tab-history" type="button" role="tab" aria-selected="false" aria-controls="history" tabindex="-1">History</button></div>
+
+<div id="history" class="card" role="tabpanel" aria-labelledby="tab-history" hidden>
+<h2>Payment history</h2>
+<p class="hint">Payments sent from this app and incoming payments tracked from your first History visit for this wallet. History is saved on this device. Base ETH deposits and older activity are available through the explorer.</p>
+<p class="hint"><a id="history-explorer" class="explorer-link" target="_blank" rel="noopener noreferrer" hidden>View address on explorer ↗</a> <span id="history-explorer-note" hidden>Opens in your browser for deposits and older activity available on the explorer.</span></p>
+<div class="history-toolbar"><label>Asset<select id="history-asset"><option value="all">All assets</option></select></label><button id="history-refresh" type="button" class="quiet">Refresh history</button></div>
+<p id="history-empty" class="hint" role="status">No payments recorded yet.</p>
+<p id="history-coverage" class="hint" role="status"></p>
+<ul id="history-list" class="history-list" aria-label="Recorded payments"></ul>
+<div class="actions"><button id="history-more" type="button" class="quiet" hidden>Show more</button></div>
+</div>
+
+<div id="receive" class="card" role="tabpanel" aria-labelledby="tab-receive">
+<h2 id="address-label">Deposit address (Base network)</h2>
+<div class="address"><code id="address"></code><button id="copy" type="button" class="quiet">Copy</button></div>
+<p id="address-note" class="hint"></p>
+<details id="usdc-details" hidden><summary>Solana USDC account and mint</summary>
+<p class="hint">Associated USDC token account</p><code id="usdc-account"></code>
+<p class="hint">Circle USDC mint</p><code id="usdc-mint"></code>
+</details>
+</div>
+
+<div id="send" class="card" role="tabpanel" aria-labelledby="tab-send" hidden>
+<div id="send-form">
+<div class="row"><label class="narrow">Asset<select id="send-asset"><option id="send-coin">ETH</option><option id="send-usdc">USDC</option></select></label><label>Amount<input id="send-amount" inputmode="decimal" autocomplete="off" placeholder="0.0"></label><button id="send-max" type="button" class="quiet max" aria-label="Max amount" disabled>Max</button></div>
+<label><span id="send-to-label">Recipient address (Base network)</span><input id="send-to" autocomplete="off" spellcheck="false" placeholder="0x…"></label>
+<p id="fee-hint" class="hint"></p>
+<div class="actions"><button id="send-review" type="button" class="primary">Review</button></div>
+</div>
+<div id="send-review-step" hidden>
+<h2>Check this withdrawal</h2>
+<dl id="rows"></dl>
+<p class="hint">Next, review and approve twice inside this app: once before it makes the NOID proof and once before it sends.</p>
+<div class="actions"><button id="send-back" type="button" class="quiet">Back</button><button id="send-confirm" type="button" class="primary">Continue</button></div>
+</div>
+<div id="send-progress" hidden>
+<div class="progress-heading"><span class="noid-progress-mark" aria-hidden="true"><img src="vault-logo.png" alt="" width="30" height="30"></span><h2>Sending your withdrawal</h2></div>
+<ol id="steps"></ol>
+<p id="progress-hint" class="hint"></p>
+</div>
+<div id="send-result" hidden>
+<h2 id="result-title"></h2>
+<p class="hint">Transaction id</p><code id="txid"></code>
+<div class="actions"><button id="send-done" type="button" class="primary">Done</button></div>
+</div>
+</div>
+</section>
+
+<p id="status" role="status"></p><footer class="app-version" id="app-version" aria-label="Application version"></footer></main><script src="ui.js"></script></body></html>

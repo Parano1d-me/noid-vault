@@ -1,0 +1,24 @@
+# SHA-256 of every input of the signer release build that is not source code.
+# build-release-windows.mjs fails if a shipped file of this kind is missing here or differs,
+# and if a line here names a file the bundle does not ship. The hashes are of the bytes git
+# stores (LF line endings), not of a Windows checkout with CRLF.
+# The Electron line is the value from Electron's published SHASUMS256.txt for that release.
+d92d1aa4700e3a7e7f174731f5086ebd9c21f9773e642b260160fe0a6ebe12d2  electron-v45.3.1-win32-x64.zip
+c46837030a930d89fd2005cecafa5f2fdf7d272dbe90fb3b53a1d83c2e6a0df2  independent-exit/prover.wasm
+96d22e4f9c0f0975623c072286ebeba9e2b05cb2e693b25defd758f4e8b42e6a  independent-exit/contracts.json
+62b10e7c8aacadfe19a8c6f81a37b1d2602001fa0b8b11ab5db35aaad5cce3e5  multichain/contracts/fee-reserve-v2.json
+17faadfc99c89ba8c8b616f590157e67b21404fe1cf416d4061bc3d04e7fa329  independent-exit/VParameters.sol
+eee41d2a6d07336df48222b9d1d1cf118798d16b73dd68f59113e5156d7dee5c  multichain/phone/reserve-native-simd.wasm
+7b16a1c4b7d1fc300cf62fef6d0d6d5f342633812c88483eefc18a72df6a644a  multichain/phone/legacy-base-deployment.json
+9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543  independent-exit/desktop/dm-sans.woff2
+dfc9cab7194965fe948443e41b34a0c92c685f507567c21cebade966a529dac0  independent-exit/desktop/noid-logo.png
+7ec15e79c59bc14b86436a17e5eb7926b46cbcaeb08e1a7e6c110b415e6eb2a2  independent-exit/desktop/font-license.txt
+6da1108a84fc5210688777c79694357b6ee01c451e172498a630ed86ed93f569  independent-exit/desktop/proof-knot.webp
+809c9d893f57b16ac35c70b37115b0248c7dfbd7a20c146aa2e1d2b6e6b31fa3  independent-exit/desktop/base-mark.svg
+3d3401109aa061dec40a8659f1847817a8e647f98de1e65e76e86a95bbe1f08a  independent-exit/desktop/solana-mark.svg
+4b78098e0abb41e7af82eabe6ddf140570d1c0abc035705bb8c076402145e826  independent-exit/desktop/ethereum-mark.svg
+cee5c8bbda5a4b514d4ce97a56c275e0aef415bd2fda45c1286274526229ddad  independent-exit/desktop/usdc-mark.svg
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  independent-exit/desktop/protocol-license.txt
+68b38b98df9d7cfc58306818b5b2cc1c3865fd5f37c2ca92432b2ba4550f307a  independent-exit/desktop/protocol-notice.txt
+725524b5d256eda1da17b9060976c3ad5daedbbd1e46cf5ca6fe68fb7bed268e  independent-exit/desktop/vault-logo.png
+79153457f8d75925f7e7040d0a090072ec2d9fb1a5865d870e3d2da857629251  independent-exit/desktop/vault-logo.ico

@@ -1,0 +1,17 @@
+# dependencies and build output (rebuilt from lockfiles and build scripts)
+node_modules/
+__pycache__/
+*.log
+independent-exit/build/
+independent-exit/dist/
+independent-exit/.build-env/
+website-info/dist/
+multichain/evidence/temp/
+
+# never commit local secrets
+.env
+.env.*
+env.txt
+*.dpapi
+*.pem
+*.key

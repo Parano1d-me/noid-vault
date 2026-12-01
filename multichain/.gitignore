@@ -1,0 +1,4 @@
+node_modules/
+evidence/temp/
+*.log
+__pycache__/

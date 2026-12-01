@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06120d">
+<meta name="description" content="The NOID Vault wiki: vaults, deposits, withdrawals, fees, the NOID proof, recovery, Resume, security and network reference for the quantum-resistant vault for ETH, USDC and SOL.">
+<title>Wiki · Parano1d.me Vault</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="/"><img src="vault-logo.png" width="34" height="34" alt=""><span class="brand-name">Parano1d.me <span>Vault</span></span></a>
+  <nav aria-label="Main navigation">
+    <a href="/#proof">How it works</a>
+    <a href="/#why">Security</a>
+    <a href="/#networks">Networks</a>
+    <a href="wiki" aria-current="page">Wiki</a>
+  </nav>
+  <a class="btn btn-small" href="/#download"><span class="app-label-desktop">Get the app</span><span class="app-label-mobile">Get app</span></a>
+  <details class="mobile-menu">
+    <summary aria-label="Navigation menu"><span class="menu-icon" aria-hidden="true"></span></summary>
+    <nav aria-label="Mobile navigation">
+      <span class="menu-label">Explore the vault</span>
+      <a href="/#proof">How it works <span aria-hidden="true">↗</span></a>
+      <a href="/#why">Security <span aria-hidden="true">↗</span></a>
+      <a href="/#networks">Networks <span aria-hidden="true">↗</span></a>
+      <a href="/wiki" aria-current="page">Wiki <span aria-hidden="true">↗</span></a>
+      <a href="/#download">Get the Windows app <span aria-hidden="true">↓</span></a>
+    </nav>
+  </details>
+</header>
+
+<main id="main">
+  <section class="guide-hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <p class="chip"><i aria-hidden="true"></i>The NOID Vault wiki</p>
+    <h1>Everything about<br><em>your vault.</em></h1>
+    <p class="lede">How your vaults, deposits, withdrawals, fees and the NOID proof fit together. Everything that moves funds happens in the NOID Vault app on your computer. This wiki never asks you to connect a wallet or enter your recovery code.</p>
+  </section>
+
+  <div class="wiki">
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#essentials">The essentials</a></li>
+        <li><a href="#vaults">Your vaults</a></li>
+        <li><a href="#start">Get started</a></li>
+        <li><a href="#deposit">Deposits</a></li>
+        <li><a href="#withdraw">Withdrawals</a></li>
+        <li><a href="#fees">Fees</a></li>
+        <li><a href="#proof">The NOID proof</a></li>
+        <li><a href="#recovery">Recovery and Windows Hello</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#security">Security and trust</a></li>
+        <li><a href="#questions">Common questions</a></li>
+        <li><a href="#reference">Network reference</a></li>
+      </ol>
+    </nav>
+
+    <div class="articles">
+
+      <article id="essentials" class="art">
+        <p class="art-num">01 · The essentials</p>
+        <h2>A quantum-resistant vault for ETH, USDC and SOL</h2>
+        <p>NOID Vault is a self-custody vault. It holds ETH and USDC on Base, and SOL and USDC on Solana. A native NOID wallet comes with it. Your coins stay ordinary coins on their own chain. Nobody holds them for you, NOID Vault included.</p>
+        <p>What is different is the lock. No elliptic-curve key controls your vault. Every withdrawal needs a <strong>NOID proof</strong>: hash-based cryptography, built on your computer, that proves you own the vault without revealing your secret. It is designed to resist quantum attacks on elliptic-curve signatures.</p>
+        <p>Withdrawal fees come out of the vault itself: ETH on Base, SOL on Solana. There is no extra account to fund.</p>
+        <p class="tip">Before you start: save your recovery code, keep a little ETH in your Base vault and a little SOL in your Solana vault for fees, and always check the network before you send.</p>
+      </article>
+
+      <article id="vaults" class="art">
+        <p class="art-num">02 · Your vaults</p>
+        <h2>Two vaults and a NOID wallet</h2>
+        <div class="mini">
+          <div><img src="base-mark.svg" alt="" width="30" height="30"><b>Base vault</b><span>ETH and USDC. Withdrawal fees are paid from its ETH.</span></div>
+          <div><img src="solana-mark.svg" alt="" width="30" height="30"><b>Solana vault</b><span>SOL and USDC. Withdrawal fees are paid from its SOL.</span></div>
+          <div><img src="noid-logo.png" alt="" width="30" height="30"><b>Native NOID wallet</b><span>NOID on the NOID network, with its own network fee.</span></div>
+        </div>
+        <p>These are different networks with different addresses. One recovery code restores all three. Each vault pays its own fees, and no second wallet connection is needed.</p>
+      </article>
+
+      <article id="start" class="art">
+        <p class="art-num">03 · Get started</p>
+        <h2>Install, create or restore</h2>
+        <ol>
+          <li><strong>Install the app.</strong> Enter your invite code in the website's download section to get NOID Vault 0.1.5 for Windows. Close the app before running Setup, then open NOID Vault from Start. No command-line setup is needed. This beta is not code-signed, so Windows may warn about an unknown publisher. Its SHA-256 checksum is shown beside the download. Your invite code is separate from your wallet recovery code; never enter your recovery code on this website.</li>
+          <li><strong>Create or restore.</strong> Create a new vault, or restore one with your recovery code. A new vault comes with a new recovery code. <strong>The app shows it only once and can never show it again</strong>: write it down before you continue.</li>
+          <li><strong>Turn on Windows Hello.</strong> It protects everyday unlocking on this computer.</li>
+        </ol>
+        <h3>The 10 NOID holder requirement</h3>
+        <p>Base and Solana access needs at least 10 NOID. You can hold that NOID in the app's native wallet, or use the external-wallet check for an existing NOID wallet. The check is a proof that you control the address, not a payment. Withdrawals and recovery always stay available, even if your NOID balance drops.</p>
+      </article>
+
+      <article id="deposit" class="art">
+        <p class="art-num">04 · Deposits</p>
+        <h2>Deposit on the right network</h2>
+        <ol>
+          <li>In the app, choose your Base vault, Solana vault or native NOID wallet. The app shows the deposit address for that choice.</li>
+          <li>In the wallet or exchange you send from, pick the matching network and asset: Base for Base ETH and USDC, Solana for SOL and Solana USDC.</li>
+          <li>Check the full address and the network. An address alone does not tell which network it is on. A small test transfer first is a good habit.</li>
+        </ol>
+        <p class="pills"><span><img src="base-mark.svg" alt="" width="18" height="18">Base · ETH, USDC</span><span><img src="solana-mark.svg" alt="" width="18" height="18">Solana · SOL, USDC</span><span><img src="noid-logo.png" alt="" width="18" height="18">Native · NOID</span></p>
+        <p>Deposited coins stay on Base or Solana. Only a NOID proof from your computer gets them out.</p>
+        <div class="example"><b class="ex">Worked example</b>Receiving 25 USDC on Base: copy your Base vault address, choose Base and USDC in the sending wallet, send a small test amount, then the rest. To withdraw that USDC later, the vault also needs a little ETH for the fee.</div>
+        <p class="tip">Use native Circle USDC: on Base for your Base vault, on Solana for your Solana vault. A token with a similar name, or the wrong network, can make your funds hard or impossible to recover.</p>
+        <p>Your Base vault address exists before its contract is deployed. It can receive ETH and USDC right away; the contract is created during your first withdrawal.</p>
+      </article>
+
+      <article id="withdraw" class="art">
+        <p class="art-num">05 · Withdrawals</p>
+        <h2>Withdraw with a NOID proof</h2>
+        <ol>
+          <li>Choose the vault and asset, then enter the recipient and amount.</li>
+          <li>Check the review: network, asset, recipient, amount, fee and how long the approval stays valid.</li>
+          <li>Approve with Windows Hello. Your computer builds a NOID proof for exactly that payment. Only the proof leaves your computer.</li>
+          <li>Keep the app open while the proof is built and sent. The app confirms the payment itself, with two separate providers.</li>
+        </ol>
+        <h3>On Base</h3>
+        <p>A NOID proof is bigger than an ordinary signature, so it goes to Base as a series of proof transactions. A withdrawal service sends them and pays the Base network fees up front. In the same transaction that pays your recipient, the vault repays the fee you approved. The service cannot change the recipient, the amount or the fee. An approval is valid for about 30 minutes; if it runs out, nothing is paid and you can review again.</p>
+        <p>Base payouts go to ordinary wallet addresses. A contract address as recipient is refused, also when it gets code during the withdrawal.</p>
+        <h3>On Solana</h3>
+        <p>You approve once, and your computer builds two NOID proofs. The first pays your recipient. The second pays the approved fee from your vault. The review shows how long the approval stays valid.</p>
+        <ul>
+          <li><strong>USDC:</strong> the recipient must already have a USDC account on Solana. Payouts to a wallet without one are refused, and your vault funds do not move.</li>
+          <li><strong>SOL:</strong> the amount must be at least Solana's minimum account balance (about 0.00089 SOL).</li>
+        </ul>
+        <div class="example"><b class="ex">Worked example</b>Sending 25 USDC from Base: enter the recipient and 25, then review. The fee shows in ETH. After you approve, the recipient gets exactly 25 USDC and the fee leaves your vault's ETH. If the vault holds no ETH, deposit a little first.</div>
+      </article>
+
+      <article id="fees" class="art">
+        <p class="art-num">06 · Fees</p>
+        <h2>Fees, paid from your vault</h2>
+        <p>The withdrawal fee is a fixed amount, shown in the review before you approve. It is sized to cover the network cost of the proof transactions with a safety margin, so it can be higher than what the network finally charges. The difference is not refunded.</p>
+        <ul>
+          <li><strong>Base:</strong> the fee is paid in ETH, also for USDC withdrawals. It is charged only if the payout succeeds.</li>
+          <li><strong>Solana:</strong> the fee is paid in SOL. The fee step runs only after your payment.</li>
+          <li><strong>Native NOID:</strong> the network fee is shown before you approve.</li>
+        </ul>
+        <div class="example"><b class="ex">Worked example</b>You withdraw 0.01 ETH and the review shows a fee of 0.0008 ETH. The recipient gets 0.01 ETH, and 0.0108 ETH leaves the vault. Withdraw 25 USDC with the same fee, and the recipient gets 25 USDC while 0.0008 ETH leaves the vault's ETH. These numbers are only an example: use the fee shown in the review.</div>
+      </article>
+
+      <article id="proof" class="art">
+        <p class="art-num">07 · The NOID proof</p>
+        <h2>What a NOID proof does</h2>
+        <p>A NOID proof stands between your funds and every withdrawal. It is built on your computer with hash-based cryptography and proves you own the vault without revealing your secret. The proof travels. The secret stays home.</p>
+        <p>Each proof is bound to the exact payment you reviewed: vault, network, asset, recipient, amount, a counter, an expiry, the fee and who may submit it. Change one detail and the vault refuses to pay. Your Base vault contract and the Solana vault program check the proof before they release anything.</p>
+        <h3>Why it takes a moment</h3>
+        <p>Building a proof is real computing work on your computer. How long it takes depends on the machine. Keep the app open until it is done.</p>
+        <h3>What "quantum-resistant" means here</h3>
+        <p>Vault ownership is checked with a hash-based NOID proof instead of an elliptic-curve signature, designed to resist quantum attacks on elliptic-curve signatures. The NOID proof protects your vault, not the whole network: Base and Solana themselves, Windows Hello and the networks' own transactions still use conventional signatures. The cryptography is waiting for an independent specialist review.</p>
+      </article>
+
+      <article id="recovery" class="art">
+        <p class="art-num">08 · Recovery and Windows Hello</p>
+        <h2>Your recovery code is the backup</h2>
+        <p>Your recovery code (it starts with <strong>NR1-</strong>) restores your vaults and NOID wallet. Anyone who has it controls your funds. Keep it private, keep a reliable backup, and enter it only in the installed NOID Vault app. Support never needs it.</p>
+        <p><strong>The app shows a new recovery code only once.</strong> It can never show it again, also not after Windows Hello, and nobody can reset it. Write it down on paper when you create your wallet, not in a screenshot or a file.</p>
+        <p>Windows Hello unlocks an encrypted copy of your secret on this computer. It makes daily use easy, but it does not replace the recovery code: if you lose this computer or its passkey, the recovery code is what you need.</p>
+        <h3>Restore on another computer</h3>
+        <ol>
+          <li>Install NOID Vault and choose restore.</li>
+          <li>Enter the complete recovery code and turn on Windows Hello.</li>
+          <li>Compare your vault addresses with a record you trust before you send funds.</li>
+        </ol>
+        <p>There is no reset if the recovery code and every working access are lost. The code's checksum catches some typing errors, but it does not prove the code belongs to the vault you expect.</p>
+        <h3>Older Base vaults</h3>
+        <p>If you used an older Base vault with the same recovery code, it can have a different address. Restoring does not move funds between addresses. The app can open that older vault so you can withdraw from it; its fee is paid from its own ETH.</p>
+      </article>
+
+      <article id="resume" class="art">
+        <p class="art-num">09 · Resume</p>
+        <h2>If a withdrawal is interrupted</h2>
+        <p>The app saves a record of every approved withdrawal on your computer before anything is sent. If the app closes or a network reply gets lost, open it again, unlock, and press <strong>Resume</strong> for that vault. The same payment is checked again instead of sent twice.</p>
+        <p>An unfinished withdrawal keeps its record until it is settled. Do not start a second withdrawal from the same vault while one is open.</p>
+        <p>Native NOID payments count as done once they are in a block with further blocks on top and match the payment you approved. More blocks lower the risk of a reorganization; on a proof-of-work chain they never make it zero.</p>
+      </article>
+
+      <article id="security" class="art">
+        <p class="art-num">10 · Security and trust</p>
+        <h2>What you control, and what you trust</h2>
+        <ul>
+          <li><strong>Your computer.</strong> Your secret is unlocked on your computer. A compromised computer can still put your funds at risk.</li>
+          <li><strong>The app.</strong> Self-custody still means trusting the app you run. Get it only from NOID Vault using your invite code, and check the SHA-256 checksum shown beside the download.</li>
+          <li><strong>The withdrawal services.</strong> They send your NOID proof to the network and are repaid the fee you approved. They cannot change the recipient, amount or fee, but they can be slow or unavailable.</li>
+          <li><strong>Public blockchains.</strong> Addresses, payments and fees on Base and Solana are public. A NOID proof does not make them private.</li>
+          <li><strong>Software and networks.</strong> Bugs, outages, wrong addresses and chain reorganizations remain possible. A proof or a confirmation is not a guarantee against every risk.</li>
+        </ul>
+        <p class="tip">The app is still in testing. Windows code signing and an independent specialist review are not done yet. Never share your recovery code, and never approve a payment you do not understand: nobody can reverse a confirmed transfer.</p>
+      </article>
+
+      <article id="questions" class="art">
+        <p class="art-num">11 · Common questions</p>
+        <h2>Straight answers</h2>
+        <details><summary>Why does my Base vault need ETH to send USDC?</summary><p>Base withdrawal fees are always paid in ETH from the vault, also for USDC. Deposit a little ETH to the same vault address.</p></details>
+        <details><summary>Why was my Solana USDC withdrawal refused?</summary><p>The recipient has no USDC account on Solana yet. Ask them to open one, for example by receiving a little USDC in their own wallet first. Your vault funds did not move.</p></details>
+        <details><summary>Why is the proof still running?</summary><p>Building a NOID proof is heavy work and takes longer on some computers. Keep the app open and let it finish.</p></details>
+        <details><summary>Why does the service say to try again after 24 hours?</summary><p>After a failed Base withdrawal, the service waits 24 hours before it accepts another one from that vault or to that recipient. This protects against payouts that keep failing. Your vault funds did not move.</p></details>
+        <details><summary>Why is my restored address different?</summary><p>Check that you entered the complete, correct recovery code and that you compare the same network. An older Base vault has a different address. Do not send more funds until it matches.</p></details>
+        <details><summary>Does this website connect to my wallet?</summary><p>No. It runs no code and never asks for your recovery code. Everything that moves funds happens in the app on your computer.</p></details>
+      </article>
+
+      <article id="reference" class="art">
+        <p class="art-num">12 · Network reference</p>
+        <h2>Network reference</h2>
+        <h3>Base mainnet</h3>
+        <table class="ref">
+          <tr><th scope="row">Network</th><td>Base mainnet, chain ID 8453</td></tr>
+          <tr><th scope="row">Fee asset</th><td>ETH on Base</td></tr>
+          <tr><th scope="row">Native Circle USDC</th><td><code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></td></tr>
+          <tr><th scope="row">Vault factory</th><td><code>0x6229Dd4FDcbbc25dee4c449011e0728F26592a06</code></td></tr>
+          <tr><th scope="row">NOID proof verifier</th><td><code>0xd49617c1C0414ba1205524C24ca34DC440C03459</code></td></tr>
+        </table>
+        <h3>Solana mainnet</h3>
+        <table class="ref">
+          <tr><th scope="row">Fee asset</th><td>SOL</td></tr>
+          <tr><th scope="row">Native Circle USDC mint</th><td><code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code></td></tr>
+          <tr><th scope="row">Vault program</th><td><code>EWnbjnvWkmmgRTG3ShVfEjPoGXDL67S5Ay6jN654uvFP</code></td></tr>
+        </table>
+        <p>These are public network and contract addresses, not your personal vault address. Always use the addresses the app shows for your own vault.</p>
+      </article>
+
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="/"><img src="vault-logo.png" width="28" height="28" alt="">Parano1d.me <span>Vault</span></a>
+  <p>Your coins. Your chains. A quantum-resistant lock.</p>
+  <nav aria-label="Footer"><a href="/">Overview</a><a href="/#why">Security</a><a href="/#download">Get the app</a><a href="mailto:dev@parano1d.me">Contact</a></nav>
+</footer>
+</body>
+</html>

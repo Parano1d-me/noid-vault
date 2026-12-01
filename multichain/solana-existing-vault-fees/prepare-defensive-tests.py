@@ -1,0 +1,15 @@
+from pathlib import Path
+R=Path(__file__).resolve().parent;old=R.parent/'solana-vault-fees'
+s=(old/'migration-guard-test.mjs').read_text()
+s=s.replace("'migration-info'","'info'").replace("'migration-quote'","'quote'").replace("'migration-submit'","'withdraw'").replace("'migration-status'","'status'")
+s=s.replace("oldVault:f.oldVault,vault:f.vault,asset:'SOL'","vault:f.vault,to:f.recipient,asset:'SOL',amount:'1000000'")
+s=s.replace('originalAndNewBalancesUnchanged','vaultBalanceUnchanged').replace('./results/migration-guard.json','./results/withdrawal-guard.json')
+(R/'guard-test.mjs').write_text(s)
+s=(old/'migration-resume-test.py').read_text().replace('migration-vm','api-test').replace('migration.json','bundle.json').replace('migration-test.mjs','withdrawal-test.mjs').replace('migration-vm-resume.json','withdrawals-mainnet-resume.json').replace('api-test-resume.json','withdrawals-mainnet-resume.json').replace('migration-restart.json','withdrawal-restart.json')
+s=s.replace("('complete','rejected')","('complete','rejected','review')").replace("('complete','rejected','paused')","('complete','rejected','paused','review')")
+s=s.replace("c['state']=str(work/'state');","c['state']=str(work/'state');c['minimumFloatTest']=True;c['transientTransportFailure']=True;")
+s=s.replace("'SOLAndUSDCCompleted':True","'SOLAndUSDCCompleted':True,'resumedWithBufferRentAlreadyLocked':True")
+(R/'resume-test.py').write_text(s)
+s=(old/'vm-rpc.py').read_text().replace("10_000_000_000)","(vm.minimum_balance_for_rent_exemption(10902)+5_000_000) if C.get('minimumFloatTest') else 10_000_000_000)")
+s=s.replace('def emit(raw):',"fail_transport_once=C.get('transientTransportFailure',False)\ndef emit(raw):\n    global fail_transport_once\n    if fail_transport_once:\n        fail_transport_once=False\n        raise ValueError('Temporary test transport failure before broadcast')")
+(R/'vm-rpc.py').write_text(s)

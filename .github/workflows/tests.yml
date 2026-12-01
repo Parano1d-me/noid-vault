@@ -1,0 +1,38 @@
+name: Tests
+
+# Every pure test on every push and pull request (review finding TST-01). No network keys,
+# no chain, no secrets. The three browser checks need the pinned Electron/Edge setup and keep
+# running in signer-private-build.yml.
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  pure:
+    name: Pure tests on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.18.0
+          package-manager-cache: false
+      - run: |
+          npm install --global npm@11.6.2 --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run all pure test files
+        run: |
+          files=$(ls tests/*.test.mjs | grep -vE '/(confirmation-view|desktop-ui|desktop-visual)\.test\.mjs$')
+          echo "Test files: $(echo "$files" | wc -l)"
+          node --test --test-timeout=120000 $files native-gateway/test.mjs

@@ -1,0 +1,25 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {randomBytes,createHash} from 'node:crypto';
+import {Keypair} from '@solana/web3.js';
+import {hexlify} from 'ethers';
+import {backup,restore} from '/root/NOID/reserve-mainnet/src/device.js';
+import {prove} from '/root/NOID/reserve-mainnet/src/prove.js';
+import {MAIN,vaultAddress,tokenAddress} from './web/sol-fee-core.mjs';
+const R=path.dirname(fileURLToPath(import.meta.url));process.umask(0o077);
+const dir=R+'/api-test';fs.mkdirSync(dir,{recursive:true});
+const keyFile=dir+'/payer';if(!fs.existsSync(keyFile))fs.writeFileSync(keyFile,Keypair.generate().secretKey);
+const payer=Keypair.fromSecretKey(fs.readFileSync(keyFile)),profile={...MAIN,chain:'solana-mainnet'};
+const rootFile=dir+'/recovery';if(!fs.existsSync(rootFile))fs.writeFileSync(rootFile,await backup(randomBytes(32)));
+const root=await restore(fs.readFileSync(rootFile,'utf8'));
+const compiled=await WebAssembly.compile(fs.readFileSync('/root/NOID/reserve-mainnet/site/prover.wasm'));
+const domain=createHash('sha256').update('NOID-Reserve/v2/network/SOL/'+profile.genesis).digest('hex');
+const proof=await prove(root,domain,'0'.repeat(64),compiled,'0'.repeat(64));root.fill(0);
+const commitment=hexlify(Uint8Array.from(proof.meta.authority_commitment)),vault=vaultAddress(commitment,profile);
+const fixture={commitment,vault,tokenAccount:tokenAddress(vault,profile.mint),recipient:'3sfM22g8Q2BXMvddP5YMiByWUtm7NVVHSyJ9mjJ1XV3v'};
+const elf=R+'/results/mainnet/parano1dx_vault_solana.so';
+const config={network:'mainnet',profile,port:8798,state:dir+'/state',rpc:'http://127.0.0.1:8877',transport:'http://127.0.0.1:8877/transport',
+  relayer:payer.publicKey.toBase58(),payerKey:keyFile,payerKeyJSON:false,elf,elfSHA256:createHash('sha256').update(fs.readFileSync(elf)).digest('hex'),fixtures:[fixture]};
+fs.writeFileSync(dir+'/config.json',JSON.stringify(config,null,2));fs.writeFileSync(dir+'/public.json',JSON.stringify(fixture));
+console.log(JSON.stringify({privateVm:true,vault,relayer:config.relayer}));

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "path": "base-mark.svg",
+      "bytes": 256,
+      "sha256": "636bf9135265cbc8b35ed2aa0330ba3d65acb150f3414c92233e3d99b5b05940"
+    },
+    {
+      "path": "dm-sans.woff2",
+      "bytes": 36932,
+      "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543"
+    },
+    {
+      "path": "download.html",
+      "bytes": 2619,
+      "sha256": "dbc58e86a5ef5540e3f06e217e2b0f567e85053375636bd04ad09dc0a8c9ae54"
+    },
+    {
+      "path": "ethereum-mark.svg",
+      "bytes": 294,
+      "sha256": "4de1dd84a56c9fe0428c9a32d9c6e04b172a93fcc5b5774a286500c823366100"
+    },
+    {
+      "path": "font-license.txt",
+      "bytes": 4481,
+      "sha256": "be5f632588774077cbb19a8d3fd788fbc7861af041f4e7165eae5822b11392b3"
+    },
+    {
+      "path": "index.html",
+      "bytes": 14249,
+      "sha256": "58672588faf910cec687006a18088586771a924613a536e7cc431f8dabfa9ea1"
+    },
+    {
+      "path": "noid-logo.png",
+      "bytes": 4980,
+      "sha256": "dfc9cab7194965fe948443e41b34a0c92c685f507567c21cebade966a529dac0"
+    },
+    {
+      "path": "proof-knot.webp",
+      "bytes": 140464,
+      "sha256": "6da1108a84fc5210688777c79694357b6ee01c451e172498a630ed86ed93f569"
+    },
+    {
+      "path": "solana-mark.svg",
+      "bytes": 2532,
+      "sha256": "1805113b617aab69cb7dcfab1c0001c85e7da28858c9be024e1ebc54b9b4209b"
+    },
+    {
+      "path": "style.css",
+      "bytes": 27054,
+      "sha256": "18753f7e78562165235251027c3b84696d5a381dee488f782a76c61a2be1a17a"
+    },
+    {
+      "path": "usdc-mark.svg",
+      "bytes": 302,
+      "sha256": "e42225895a1478c2b511d1a94273a15569902ca6ba0abf58435e5ea1ad87712e"
+    },
+    {
+      "path": "vault-logo.png",
+      "bytes": 27493,
+      "sha256": "e79cf064238119629f5edca6d98ec22add3c47549877ba8dedcf47cc6ff266fb"
+    },
+    {
+      "path": "wiki.html",
+      "bytes": 20216,
+      "sha256": "02a779898406325b8b8254c5a8d5d688cbc6bcf6e43e85fbab28f519d9bc2629"
+    }
+  ]
+}

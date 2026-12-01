@@ -1,0 +1,17 @@
+{
+  "name": "noid-reserve-mainnet",
+  "private": true,
+  "type": "module",
+  "overrides": {
+    "solc": { "tmp": "0.2.7" }
+  },
+  "dependencies": {
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "@noble/curves": "1.9.7",
+    "@solana/web3.js": "1.98.4",
+    "buffer": "6.0.3",
+    "esbuild": "0.25.12",
+    "ethers": "6.17.0",
+    "solc": "0.8.30"
+  }
+}

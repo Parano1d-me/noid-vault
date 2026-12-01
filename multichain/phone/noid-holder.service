@@ -1,0 +1,16 @@
+[Unit]
+Description=NOID Reserve membership verification
+After=noid-holder-node.service
+[Service]
+DynamicUser=yes
+StateDirectory=noid-holder
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/bin/python3 /usr/local/lib/noid-reserve/holder.py
+Restart=on-failure
+ProtectHome=true
+ProtectSystem=strict
+PrivateTmp=true
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target
