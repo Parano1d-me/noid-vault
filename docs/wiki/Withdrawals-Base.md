@@ -70,6 +70,12 @@ A recipient can change after the check (for example, code placed at its address 
 
 The app shows the payment transaction ID. If the app closes, **Resume** continues with the same saved NOID proof.
 
+Step 1 and the review before step 6 in the app (made-up example data, not a real vault):
+
+![Send tab on the Base vault: ETH, amount filled in by Max, recipient address on the Base network](../images/app-send.png)
+
+![Check this withdrawal on the Base vault: from, to, amount, withdrawal fee paid from the vault, total, valid for about 25 minutes, and the note: if the recipient refuses the payment, the withdrawal fee is still paid and the amount stays in your vault](../images/app-review.png)
+
 If someone else creates the vault contract after the NOID proof was made (the factory's `create` is open to anyone), the submitter drops the create call and sends the 7 NOID proof stages. The withdrawal goes on (`submitter-core.mjs`).
 
 ## Max

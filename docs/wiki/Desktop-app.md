@@ -94,6 +94,14 @@ Old passkeys stay listed in Windows Settings after Forget. They open nothing.
 
 ## The wallet screen
 
+![Wallet screen with the Base vault open: vault switch (Base, Previous Base, Solana, NOID), ETH and USDC balances, the Receive, Send and History tabs, and the deposit address](../images/app-wallet.png)
+
+_Made-up example data, not a real vault._
+
+The window also works at narrow width. The vault switch and balances wrap:
+
+<img src="../images/app-narrow.png" width="240" alt="The wallet screen in a narrow window: the vault switch on two rows, the balances stacked, and the long deposit address wrapped">
+
 ### Vault switch
 
 The release build of app 0.1.5 shows **Base**, **Previous Base**, **Solana** and **NOID** (native wallet).
@@ -140,9 +148,18 @@ Rules:
 ### Send (withdraw)
 
 1. Choose the asset, enter the recipient and the amount, then **Review**. **Max** can fill the amount (see below).
+
+   ![Send tab: ETH selected, amount 0.142 filled in by Max, a recipient address on the Base network, and the Review button](../images/app-send.png)
+
 2. Check the review: network, asset, recipient, amount, withdrawal fee, and how long the approval stays valid. On the Base vault it also says: "If the recipient refuses the payment, the withdrawal fee is still paid and the amount stays in your vault."
+
+   ![Check this withdrawal: rows for from, to, amount, withdrawal fee paid from the vault, total leaving the vault, valid for about 25 minutes, and the note about a refused payment](../images/app-review.png)
+
 3. Approve **twice** inside the app: once before it makes the NOID proof, once before it sends. Both confirmations are dialogs of the main process. The window only shows and asks; it cannot approve.
 4. Keep the app open while the NOID proof is built and sent. Building takes real computing time. The time depends on the machine.
+
+   ![Sending your withdrawal: step 1 Make the NOID proof on this computer is done, step 2 Send the NOID proof to the withdrawal service is running, step 3 Both providers verify 600 Base confirmations is next](../images/app-progress.png)
+
 5. The result shows the transaction ID.
 
 Per chain: [Base](Withdrawals-Base.md), [Solana](Withdrawals-Solana.md), [native NOID](Withdrawals-native-NOID.md).
@@ -199,6 +216,10 @@ On the first visit the app registers the wallet's public address with the deposi
 Not covered: Base ETH deposits and older activity. Use **View address on explorer** for those (Basescan, Solscan or noidexplorer.org). History is display only. It never changes payment approval or recovery checks.
 
 A Base vault withdrawal whose recipient refused the payment shows as **Not accepted by the recipient**. The withdrawal fee was paid and the amount stayed in the vault.
+
+![Payment history: a confirmed 0.05 ETH withdrawal with its details open (to, from, fee paid, transaction ID), an incoming 25 USDC payment, and a 10 USDC withdrawal marked Not accepted by the recipient](../images/app-history.png)
+
+_Made-up example data, not a real vault._
 
 ## Data on disk
 

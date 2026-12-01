@@ -1,3 +1,5 @@
+<p align="center"><img src="website-info/vault-logo.png" width="96" height="96" alt="NOID Vault logo: a green vault door with a 1 in a ring"></p>
+
 # NOID Vault
 
 A desktop vault for ETH and USDC on Base, SOL and USDC on Solana, and native NOID.
@@ -19,6 +21,18 @@ revealing the secret. It is designed to resist quantum attacks on elliptic-curve
   amount and fee, so a service can delay or refuse a withdrawal, but not change it.
 
 Read more in the [wiki](docs/wiki/Home.md).
+
+## Screenshots
+
+The pictures use made-up example data, not a real vault.
+
+![NOID Vault wallet screen: the Base vault with its ETH and USDC balances, the Receive, Send and History tabs, and the deposit address](docs/images/app-wallet.png)
+
+![Send tab: ETH selected, the amount filled in with Max, and a recipient address on the Base network](docs/images/app-send.png)
+
+![Review before the NOID proof is made: from, to, amount, withdrawal fee, total, how long the approval stays valid, and the note that a refused payment still costs the withdrawal fee](docs/images/app-review.png)
+
+More screens are on the [Desktop app](docs/wiki/Desktop-app.md) wiki page.
 
 ## Supported assets
 

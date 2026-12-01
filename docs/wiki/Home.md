@@ -1,3 +1,5 @@
+<p align="center"><img src="../../website-info/proof-knot.webp" width="320" alt="The NOID proof knot: a green ribbed tube tied in a knot, the artwork of NOID Vault"></p>
+
 # NOID Vault wiki
 
 NOID Vault is a self-custody vault for Windows. It holds ETH and USDC on Base, SOL and USDC on Solana, and NOID on the native NOID chain.

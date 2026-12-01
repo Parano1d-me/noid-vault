@@ -4,6 +4,8 @@ The public website is static. It explains NOID Vault and offers the Windows inst
 
 ## The static site
 
+![Top of the website: the headline "The quantum-resistant vault for ETH, USDC and SOL", the Get the Windows app button, and the NOID proof knot artwork marked NOID proof verified](../images/website-hero.webp)
+
 **Code:** `website-info/` (pages, style, images), built by `website-info/build.mjs`.
 
 **Build:**
