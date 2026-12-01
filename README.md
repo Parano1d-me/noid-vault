@@ -48,10 +48,10 @@ the same installer yourself and compare the hash (see [Building from source](doc
 | What | Network | Address |
 |---|---|---|
 | Base vault factory (FeeReserveV2, current) | Base | `0x049592eF52C6cb74bCF8d8c514dC4E054F78Fbeb` |
-| Previous Base vault factory (withdraw-only) | Base | `0x6229Dd4FDcbbc25dee4c449011e0728F26592a06` |
 | NOID proof verifier | Base | `0xd49617c1C0414ba1205524C24ca34DC440C03459` |
 | Solana vault program | Solana | `EWnbjnvWkmmgRTG3ShVfEjPoGXDL67S5Ay6jN654uvFP` |
 
+Vaults made by the previous Base vault factory still work, withdraw-only.
 The contract sources are in `multichain/contracts/`; the deployment record of the current factory is
 `multichain/contracts/deployment-base-mainnet.json`.
 

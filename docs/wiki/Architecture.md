@@ -143,7 +143,7 @@ A release build ignores every endpoint its window sends. It uses only these buil
 | Item | Address |
 |---|---|
 | Base vault factory (FeeReserveV2) | `0x049592eF52C6cb74bCF8d8c514dC4E054F78Fbeb` (`multichain/contracts/deployment-base-mainnet.json`) |
-| Previous Base vault factory (FeeReserve) | `0x6229Dd4FDcbbc25dee4c449011e0728F26592a06` (`multichain/phone/base-config.mjs`) |
+| Previous Base vault factory (FeeReserve) | Withdraw only. Its address is in the app config (`multichain/phone/base-config.mjs`) |
 | Base NOID proof verifier | `0xd49617c1C0414ba1205524C24ca34DC440C03459` |
 | Base USDC (Circle) | `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` |
 | Old Base vault factory | `0xA400721fd333e774B94bfBd2F0a6ba4ec3eb2f6A` (`src/base-deployment.json`) |
